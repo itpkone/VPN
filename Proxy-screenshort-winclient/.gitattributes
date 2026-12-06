@@ -1,0 +1,45 @@
+# Normalize line endings to end CRLF/LF churn in diffs.
+# See: https://git-scm.com/docs/gitattributes#_end_of_line_conversion
+#
+# Default: text files normalized to LF in repo, checked out native on disk.
+* text=auto
+
+# ─── Windows-only files — keep CRLF on disk ───────────────────────
+*.bat      text eol=crlf
+*.cmd      text eol=crlf
+*.ps1      text eol=crlf
+
+# ─── C#/.NET (Win_client) — CRLF matches Visual Studio default ────
+*.cs       text eol=crlf
+*.xaml     text eol=crlf
+*.csproj   text eol=crlf
+*.sln      text eol=crlf
+*.manifest text eol=crlf
+*.config   text eol=crlf
+
+# ─── Linux/Cross-platform — LF ────────────────────────────────────
+*.sh       text eol=lf
+*.ts       text eol=lf
+*.tsx      text eol=lf
+*.js       text eol=lf
+*.jsx      text eol=lf
+*.json     text eol=lf
+*.md       text eol=lf
+*.yaml     text eol=lf
+*.yml      text eol=lf
+*.toml     text eol=lf
+*.env      text eol=lf
+Dockerfile text eol=lf
+
+# ─── Binary — never touch ─────────────────────────────────────────
+*.exe      binary
+*.dll      binary
+*.png      binary
+*.jpg      binary
+*.jpeg     binary
+*.gif      binary
+*.ico      binary
+*.zip      binary
+*.pdf      binary
+*.dat      binary
+*.pdb      binary

@@ -1,0 +1,67 @@
+enum AppLanguage: String, CaseIterable {
+    case english = "EN"
+    case thai = "TH"
+    case chinese = "ZH"
+
+    var label: String {
+        switch self {
+        case .english: "🇬🇧 EN"
+        case .thai: "🇹🇭 TH"
+        case .chinese: "🇨🇳 ZH"
+        }
+    }
+
+    var name: String {
+        switch self {
+        case .english: "English"
+        case .thai: "ไทย"
+        case .chinese: "中文"
+        }
+    }
+
+    func text(_ key: String) -> String {
+        guard self != .english, let translation = Self.strings[key] else { return key }
+        return self == .thai ? translation.thai : translation.chinese
+    }
+
+    private static let strings: [String: (thai: String, chinese: String)] = [
+        "Username": ("ชื่อผู้ใช้", "用户名"),
+        "Enter username": ("กรอกชื่อผู้ใช้", "输入用户名"),
+        "Disconnected": ("ไม่ได้เชื่อมต่อ", "未连接"),
+        "Checking account…": ("กำลังตรวจสอบบัญชี…", "正在验证账户…"),
+        "Starting local proxy…": ("กำลังเริ่มพร็อกซี…", "正在启动本地代理…"),
+        "Local proxy ready": ("พร็อกซีพร้อมใช้งาน", "本地代理已就绪"),
+        "Download": ("ดาวน์โหลด", "下载"),
+        "Upload": ("อัปโหลด", "上传"),
+        "Select Browsers / Apps": ("เลือกเบราว์เซอร์ / แอป", "选择浏览器 / 应用"),
+        "Chrome extension or manual setup": ("ส่วนขยาย Chrome หรือตั้งค่าด้วยตนเอง", "Chrome 扩展或手动配置"),
+        "Open the OKProxy extension in the Chrome profile you want to use. Choose Enable OKProxy when the local proxy is ready.": ("เปิดส่วนขยาย OKProxy ในโปรไฟล์ Chrome ที่ต้องการ แล้วเปิดใช้งานเมื่อพร็อกซีพร้อม", "在要使用的 Chrome 个人资料中打开 OKProxy 扩展。本地代理就绪后启用 OKProxy。"),
+        "Other browsers and apps": ("เบราว์เซอร์และแอปอื่น ๆ", "其他浏览器和应用"),
+        "Enter this address in the app’s proxy settings.": ("กรอกที่อยู่นี้ในการตั้งค่าพร็อกซีของแอป", "请在应用的代理设置中输入此地址。"),
+        "Done": ("เสร็จสิ้น", "完成"),
+        "Cancel": ("ยกเลิก", "取消"),
+        "Continue": ("ดำเนินการต่อ", "继续"),
+        "Authenticator code": ("รหัสยืนยันตัวตน", "身份验证器验证码"),
+        "Six-digit code": ("รหัส 6 หลัก", "六位验证码"),
+        "In Google Authenticator, tap +, choose Scan a QR code, and scan this code.": ("ใน Google Authenticator แตะ + เลือกสแกนคิวอาร์โค้ด แล้วสแกนโค้ดนี้", "在 Google Authenticator 中点按 +，选择扫描二维码，然后扫描此码。"),
+        "Open your authenticator app and find the six-digit code for your OKProxy account.": ("เปิดแอปยืนยันตัวตนและดูรหัส 6 หลักของบัญชี OKProxy", "打开身份验证器，查找 OKProxy 账户的六位验证码。"),
+        "Enter a six-digit authenticator code.": ("กรอกรหัสยืนยันตัวตน 6 หลัก", "请输入六位验证码。"),
+        "Enter your authenticator code and try again.": ("กรอกรหัสยืนยันตัวตนแล้วลองอีกครั้ง", "请输入验证码后重试。"),
+        "The authenticator code is invalid.": ("รหัสยืนยันตัวตนไม่ถูกต้อง", "验证码无效。"),
+        "Wait for a fresh authenticator code.": ("รอรหัสยืนยันตัวตนใหม่", "请等待新的验证码。"),
+        "Too many attempts. Try again in a few minutes.": ("ลองหลายครั้งเกินไป โปรดลองอีกครั้งในอีกไม่กี่นาที", "尝试次数过多，请稍后重试。"),
+        "Loading authenticator setup…": ("กำลังโหลดการตั้งค่าแอปยืนยันตัวตน…", "正在加载验证器设置…"),
+        "Scan the setup QR code, then enter your six-digit code.": ("สแกนคิวอาร์โค้ด แล้วกรอกรหัส 6 หลัก", "请扫描设置二维码，然后输入六位验证码。"),
+        "This account is disabled.": ("บัญชีนี้ถูกปิดใช้งาน", "此账户已停用。"),
+        "Connection is outside your allowed hours.": ("อยู่นอกเวลาที่อนุญาตให้เชื่อมต่อ", "当前时间不在允许连接的时段内。"),
+        "No proxy server is available for this account.": ("ไม่มีพร็อกซีสำหรับบัญชีนี้", "此账户没有可用的代理服务器。"),
+        "Account not found.": ("ไม่พบบัญชี", "找不到账户。"),
+        "Could not reach the OKProxy API.": ("ไม่สามารถติดต่อ OKProxy API", "无法连接 OKProxy API。"),
+        "Sign-in expired. Connect again to enter a new code.": ("การเข้าสู่ระบบหมดอายุ โปรดเชื่อมต่อและกรอกรหัสใหม่", "登录已过期，请重新连接并输入新验证码。"),
+        "Connect": ("เชื่อมต่อ", "连接"),
+        "Disconnect": ("ตัดการเชื่อมต่อ", "断开连接"),
+        "Cancel connection": ("ยกเลิกการเชื่อมต่อ", "取消连接"),
+        "Connection time": ("เวลาเชื่อมต่อ", "连接时长"),
+        "Traffic through the local OKProxy proxy.": ("ปริมาณข้อมูลผ่านพร็อกซี OKProxy", "经过 OKProxy 本地代理的流量。"),
+    ]
+}

@@ -1,0 +1,41 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+## NuGet
+**/packages/*
+*.nupkg
+project.lock.json
+
+## VS
+.vs/
+*.rsuser
+*.cache
+
+## Secrets & config
+.env
+*.pfx
+*.jks
+
+## Sing-box binaries (large — shipped via release, not git)
+core/sing-box.exe
+core/wintun.dll
+core/libcronet.dll
+core/sing-box-runtime.json
+
+## Publish output
+publish/
+publish.zip
+
+## Session
+session.json

@@ -1,0 +1,140 @@
+# ───────────────────────────────────────────
+# Credentials (ห้าม commit)
+# ───────────────────────────────────────────
+CREDENTIALS.md
+CREDENTIALS_ROTATION_PLAN.md
+CREDENTIALS_NEW.md
+SSH_ACCESS.md
+deploy_data
+# ───────────────────────────────────────────
+# Node / TypeScript (BE_PROXY, BE_XRAY_CLIENT, Admin_PROXY_FE)
+# ───────────────────────────────────────────
+node_modules/
+dist/
+build/
+out/
+.next/
+.nuxt/
+.turbo/
+coverage/
+*.tsbuildinfo
+.eslintcache
+.npm/
+.pnp.*
+.yarn/cache
+.yarn/unplugged
+.yarn/install-state.gz
+.pnpm-store/
+
+# Vite
+.vite/
+vite.config.*.timestamp-*
+
+# ───────────────────────────────────────────
+# .NET / WPF (Win_client)
+# ───────────────────────────────────────────
+bin/
+obj/
+publish/
+Properties/
+artifacts/
+*.user
+*.suo
+*.userosscache
+*.userprefs
+*.sln.docstates
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.obj
+*.tlog
+*.dll.config
+*.exe.config
+*.VC.db
+*.VC.VC.opendb
+[Dd]ebug/
+[Rr]elease/
+[Xx]64/
+[Xx]86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+packages/
+*.nupkg
+*.snupkg
+project.lock.json
+project.fragment.lock.json
+.vs/
+
+# ───────────────────────────────────────────
+# Logs
+# ───────────────────────────────────────────
+*.log
+*.log.*
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ───────────────────────────────────────────
+# IDE / Editor
+# ───────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-workspace
+*.sublime-project
+
+# ───────────────────────────────────────────
+# OS
+# ───────────────────────────────────────────
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# ───────────────────────────────────────────
+# Temp / Cache
+# ───────────────────────────────────────────
+*.tmp
+*.temp
+*.bak
+*.orig
+.cache/
+.parcel-cache/
+tmp/
+temp/
+
+# ───────────────────────────────────────────
+# Secrets — NEVER track (even in private repo)
+# ───────────────────────────────────────────
+.env
+.env.*
+!.env.example
+deploy_data
+deploy_data.*
+!deploy_data.example
+
+# Legacy (removed): BE_Check_port directory
+# Remove with: git rm -rf BE_Check_port/ && git commit
+
+
+# SSH keys
+okproxy_ed25519*
+*.ppk
+cleanup_git_history.sh
+
+# local secrets — keep, never commit
+github
+
+# local-only: dev copy & build output
+Win_client_dev/
+_build_verify/
+
+# local throwaway scripts + their node_modules (not part of the project)
+scratch/

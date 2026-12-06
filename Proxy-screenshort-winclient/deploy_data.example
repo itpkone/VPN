@@ -1,0 +1,34 @@
+# ============================================
+# OK-Proxy Deploy Credentials & Endpoints — TEMPLATE
+# ============================================
+# Copy to `deploy_data` (gitignored), fill in real values.
+# NEVER commit the real `deploy_data` file.
+
+# ─── BE_PROXY (master backend) ───
+BE_PROXY:
+  domain:     ok-proxy-v2.example.com
+  ip:         <BE_PROXY_IP>
+  localhost:  http://localhost:3070
+  ssh_user:   root
+  ssh_pass:   <REDACTED>
+  path:       /home/BE_PROXY
+  pm2_name:   BE_PROXY_MAIN
+  mongo_uri:  mongodb://127.0.0.1:27017/vpn
+
+# ─── Admin_PROXY_FE ───
+Admin_PROXY_FE:
+  domain:     ok-proxy-v2.example.com
+  host:       pages.dev
+  localhost:  http://localhost:5173
+  deploy:    "git push → Cloudflare Pages"
+
+# ─── Xray Nodes (repeat per server) ───
+<NODE_NAME>:
+  domain:     xray-<region>-api.example.com
+  ip:         <VPS_IP>
+  localhost:  http://localhost:5000
+  ssh_user:   root
+  ssh_pass:   <REDACTED>
+  path:       /home/xray_be
+  pm2_name:   xray_be
+  pm2_bin:    /root/.nvm/versions/node/<version>/bin/pm2    # or /usr/bin/pm2

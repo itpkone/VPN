@@ -1,0 +1,29 @@
+{
+  "release": "permissions-20261123-05",
+  "sourceCommit": "fe5657a18efe18b9fd4d30d275c38ca97e194dbf",
+  "rebuiltAndDeployedAt": "2026-11-23T11:20:52.956Z",
+  "backend": {
+    "ready": true,
+    "port": 3182,
+    "previousPort": 3181,
+    "buildFiles": 88,
+    "buildIdenticalToPreviousRelease": true,
+    "previousProcessesPreserved": true
+  },
+  "frontend": {
+    "entry": "/assets/index-Bg7bIQD2.js",
+    "sha256": "3f9452724a0daf0094ab9f41216d813ad99242e29390f227ab2ae314e091e940"
+  },
+  "verification": {
+    "sourceFilesMatchedToGitHub": 165,
+    "precedingAuditTestsPassed": 157,
+    "candidateAuthReadChecks": 33,
+    "protectedMemberUploadsSkipped": 11,
+    "protectedNewScreenshotRecords": 0,
+    "ordinaryCapturesContinuing": true,
+    "vpnAndGroupsUnchanged": true,
+    "adminFieldsUnchanged": true,
+    "oaMappingsUnchanged": true
+  },
+  "notes": "Rebuild of already published source. No new application behavior or account/group migration."
+}

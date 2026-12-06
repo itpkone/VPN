@@ -1,0 +1,218 @@
+# How to Deploy — OK-Proxy (Xray)
+
+End-to-end deploy guide:
+- **BE_PROXY** — master API (admin login, users, groups, server registry, install script)
+- **BE_XRAY_CLIENT** — per-server node agent (manages Xray-core, VLESS users)
+- **Admin_PROXY_FE** — React admin dashboard
+- **Adding a new Xray server** — one-click via Install Script
+
+---
+
+## A. Deploy BE_PROXY (master backend)
+
+### 1. Build locally
+```bash
+cd BE_PROXY
+npm install
+npm run build     # tsc → dist/
+```
+
+### 2. Build BE_XRAY_CLIENT zip (served as /assets/xray-be.zip)
+`BE_PROXY` serves `public/xray-be.zip` statically. Rebuild it **whenever BE_XRAY_CLIENT code changes**:
+```bash
+cd BE_XRAY_CLIENT
+npm run build:zip
+# outputs → BE_PROXY/public/xray-be.zip
+```
+
+Verify paths use forward-slashes (Linux unzip friendly):
+```bash
+unzip -l BE_PROXY/public/xray-be.zip | head
+# should show  dist/app.js  (NOT dist\app.js)
+```
+
+### 3. Upload to server
+Target: `/home/ok_proxy_be/` on BE_PROXY host (e.g. `ok-proxy-v2.route-node.com`).
+
+Upload: `dist/`, `public/xray-be.zip`, `package.json`, `package-lock.json`.
+
+```bash
+# from local
+tar -a -c -f /tmp/be-proxy.zip dist public package.json package-lock.json
+pscp -pw '<pass>' /tmp/be-proxy.zip root@<host>:/home/ok_proxy_be/
+# on server
+cd /home/ok_proxy_be && unzip -o be-proxy.zip && rm be-proxy.zip
+npm ci --omit=dev
+```
+
+### 4. .env (create if not exists)
+```
+PORT=3070
+HOST=0.0.0.0
+NODE_ENV=production
+MONGO_URL=mongodb://127.0.0.1:27017/vpn
+JWT_SECRET=<random-64-char>
+JWT_EXPIRES=7d
+XRAY_API_KEY=replace-with-a-random-key
+```
+
+**`XRAY_API_KEY` must match** the `API_KEY` written into every BE_XRAY_CLIENT `.env` (Install Script uses this value).
+
+### 5. Start with PM2
+```bash
+pm2 delete ok_proxy_be 2>/dev/null || true
+pm2 start dist/server.js --name ok_proxy_be --update-env
+pm2 save
+```
+
+### 6. nginx (assumed pre-existing: `ok-proxy-v2.route-node.com` → `127.0.0.1:3070`)
+Verify `/assets/xray-be.zip` is reachable:
+```bash
+curl -I https://ok-proxy-v2.route-node.com/assets/xray-be.zip
+# must return 200
+```
+
+---
+
+## B. Deploy Admin_PROXY_FE
+
+### 1. Build
+```bash
+cd Admin_PROXY_FE
+npm install
+npm run build     # → dist/
+```
+
+Configured endpoint in [src/configs/url.config.ts](Admin_PROXY_FE/src/configs/url.config.ts):
+- dev: `http://localhost:3070`
+- prod: `https://ok-proxy-v2.route-node.com`
+
+### 2. Deploy (Cloudflare Pages)
+Host URL: `https://okproxy-v2.pages.dev` (CORS whitelist already in BE_PROXY).
+
+```bash
+# push dist/ to Cloudflare Pages (via wrangler or dashboard)
+```
+
+---
+
+## C. Add a new Xray Server (one-click via Install Script)
+
+This is the **only flow** for provisioning new xray server nodes. No manual SSH setup needed.
+
+### Prerequisites
+1. Fresh Ubuntu 22.04+ server with root SSH access
+2. DNS A record `<domain>` → server IP (Cloudflare **DNS Only**, grey cloud)
+
+### Steps
+
+1. **Admin UI → ServerManagement → "สร้างเซิร์ฟเวอร์"**
+   Fields:
+   - `name` — display name
+   - `domain` — e.g. `xray-api.route-node.com`
+   - `ip` — public server IP
+   - `port` — xray VLESS port (default 8443)
+   - `mongoUser` / `mongoPass` — will be created on the new server's MongoDB
+
+2. **Click the terminal icon** → "Install Script" dialog opens → **Copy Script**
+
+3. **SSH to the new server** → paste → Enter
+
+### What the script does (8 steps, all idempotent)
+
+| Step | Action |
+|------|--------|
+| 1 | `apt-get update` |
+| 2 | Install Node.js 20 + PM2 (skip if present) |
+| 3 | Install MongoDB 7 + create DB user (skip if present) |
+| 4 | Install nginx + certbot + unzip (install only what's missing) |
+| 5 | Download `xray-be.zip` from BE_PROXY → unzip to `/home/xray_be` → `npm install --omit=dev` → write `.env` (with `API_KEY`) |
+| 6 | Create nginx site (`<domain>` → `127.0.0.1:5000`) → certbot TLS (reuses existing cert if present) |
+| 7 | `pm2 start xray_be` → `pm2 save` → `pm2 startup` → `ufw` allow 80/443/xray_port |
+| 8 | `POST /install` locally → installs Xray-core binary + symlinks certbot cert → kernel tuning (BBR+fastopen+buffers) → writes `/etc/xray/config.json` → creates systemd unit → starts Xray (VLESS+TLS) |
+
+Script also calls `POST /server/register` back to BE_PROXY so the server immediately shows **online** in Admin UI.
+
+### After script finishes
+- `https://<domain>` — BE_XRAY_CLIENT API
+- `<domain>:<port>` — Xray VLESS+TLS endpoint
+- Admin UI → ServerDetail — add/remove VLESS users, manage blocklist, view share URL
+
+### Re-running / re-installing
+- **Re-run the full script** on same server: safe — all steps idempotent. Step 5 (BE_XRAY_CLIENT) is re-downloaded from BE_PROXY to update code; step 8 hits `/install` which returns `wasAlreadyInstalled:true` if Xray is healthy.
+- **Re-install only Xray** (e.g. after manual breakage): Admin UI → ServerDetail → **Install Xray** (same endpoint).
+- **Uninstall Xray only**: Admin UI → ServerDetail → **Uninstall** (removes binary, config, systemd unit, DB users).
+
+---
+
+## D. Update workflow cheatsheet
+
+### Update BE_XRAY_CLIENT code only (all existing servers need new agent)
+```bash
+# 1. rebuild zip
+cd BE_XRAY_CLIENT && npm run build:zip
+
+# 2. redeploy BE_PROXY (so /assets/xray-be.zip serves new bundle)
+cd BE_PROXY && npm run build
+# upload dist + public/xray-be.zip → pm2 restart ok_proxy_be
+
+# 3. on each xray server, re-download + restart
+ssh root@<xray-server>
+cd /home/xray_be
+curl -fsSL https://ok-proxy-v2.route-node.com/assets/xray-be.zip -o xray-be.zip
+unzip -o xray-be.zip && rm xray-be.zip
+npm install --omit=dev
+pm2 restart xray_be
+```
+
+### Update BE_PROXY code only
+```bash
+cd BE_PROXY && npm run build
+# upload dist → pm2 restart ok_proxy_be
+```
+
+### Update Admin FE
+```bash
+cd Admin_PROXY_FE && npm run build
+# push dist/ to Cloudflare Pages
+```
+
+---
+
+## E. Key files & references
+
+| File | Purpose |
+|------|---------|
+| [BE_PROXY/src/controllers/server.controller.ts](BE_PROXY/src/controllers/server.controller.ts) | `generateInstallScript()` — the 8-step shell script emitted by the Install Script button |
+| [BE_PROXY/src/server.ts](BE_PROXY/src/server.ts) | Registers `@fastify/static` serving `/assets/*` from `public/` |
+| [BE_PROXY/public/xray-be.zip](BE_PROXY/public/xray-be.zip) | Pre-built BE_XRAY_CLIENT bundle — rebuilt via `npm run build:zip` |
+| [BE_XRAY_CLIENT/src/services/installer.service.ts](BE_XRAY_CLIENT/src/services/installer.service.ts) | `installXray()` — handles `POST /install` (binary + TLS + BBR + systemd) |
+| [BE_XRAY_CLIENT/src/services/xray.service.ts](BE_XRAY_CLIENT/src/services/xray.service.ts) | Builds `/etc/xray/config.json` from DB (users + blocklist) |
+| [BE_XRAY_CLIENT/src/utils/runtime-config.ts](BE_XRAY_CLIENT/src/utils/runtime-config.ts) | Recovers `SERVER_DOMAIN/PORT` from `/etc/xray/{config.json,cert.pem}` after restart |
+| [Admin_PROXY_FE/src/pages/ServerDetail.tsx](Admin_PROXY_FE/src/pages/ServerDetail.tsx) | Install/uninstall Xray + VLESS user CRUD (calls BE_XRAY_CLIENT direct) |
+| [Admin_PROXY_FE/src/service/xray.ts](Admin_PROXY_FE/src/service/xray.ts) | HTTP wrapper for BE_XRAY_CLIENT endpoints (uses `x-api-key`) |
+
+---
+
+## F. Troubleshooting
+
+**`/install` fails: "Unit xray.service not found"**
+Installer writes systemd unit in step 6 before restart. Earlier bug (applyXrayConfig calling restart before unit write) is fixed.
+
+**`systemctl restart xray` uses wrong config (e.g. `/usr/local/etc/xray/config.json`)**
+Fhs-install-xray.sh drop-in override at `/etc/systemd/system/xray.service.d/10-donot_touch_single_conf.conf`. Installer auto-cleans these on every install/uninstall.
+
+**TLS handshake fails: "bad certificate"**
+Cert SAN mismatch. Check `/etc/xray/cert.pem` → `readlink` target matches Admin's `domain`. Re-run install with correct domain.
+
+**Admin FE → ServerDetail shows "Install Xray" disabled**
+Server record missing `url`. Edit server → set "Xray API URL" = `https://<domain>`.
+
+**Install Script fails at step 5 `curl xray-be.zip`**
+`/assets/xray-be.zip` returns 404. Rebuild: `cd BE_XRAY_CLIENT && npm run build:zip`, then redeploy BE_PROXY.
+
+**`x-api-key` 401 from BE_XRAY_CLIENT**
+BE_PROXY `XRAY_API_KEY` ≠ xray server `.env` `API_KEY`. Both must use the same value. Install Script copies BE_PROXY's `env.XRAY_API_KEY` into the new server's `.env` at generation time, so mismatches happen only if BE_PROXY's key changes after server deploy.
+
+**Upload speed very slow through tunnel**
+Route quality between user ISP and the xray server. iperf3 direct to server bypasses xray/TLS — if iperf3 upload is also slow, it's the network path (change DC location, not tunnel config).

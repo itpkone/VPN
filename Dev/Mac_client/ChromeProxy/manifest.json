@@ -1,0 +1,7 @@
+{
+  "manifest_version": 3,
+  "name": "OKProxy for this Chrome profile",
+  "version": "1.0.0",
+  "permissions": ["proxy"],
+  "action": { "default_popup": "index.html" }
+}

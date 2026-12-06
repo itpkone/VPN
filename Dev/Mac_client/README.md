@@ -1,0 +1,41 @@
+# OKProxy for macOS
+
+A SwiftUI desktop client for the existing OKProxy API and VLESS servers. This
+build runs sing-box as a local HTTP and SOCKS5 proxy for apps configured to use
+it. “Local proxy ready” means the local listener is accepting connections.
+Sending a request through it checks the upstream connection.
+
+## Build and run
+
+Requires macOS 13 or later, Swift 6, and sing-box installed with Homebrew.
+
+```sh
+brew install sing-box
+./build-app.sh
+open dist/OKProxy.app
+```
+
+Enter your OKProxy username and click the **Power** button. If the server
+asks for an authenticator code, enter the six-digit code from your OKProxy
+entry in your authenticator app. Configure a supported app to
+use HTTP or SOCKS5 at **127.0.0.1:2080**. Click **Disconnect** to stop the
+local proxy. If you configure a proxy in macOS network settings, remove it
+there before using that network without OKProxy.
+
+To test HTTPS forwarding and remote DNS resolution via SOCKS5:
+
+```sh
+curl --max-time 15 --proxy socks5h://127.0.0.1:2080 https://example.com/
+```
+
+If port 2080 is occupied, close the app using that port before connecting.
+For first-time two-factor setup, scan the QR code displayed by OKProxy and enter the first code from your authenticator.
+
+The app uses the existing HTTPS account endpoint for authorization, sends
+the VLESS configuration to sing-box over standard input, and rechecks
+authorization while connected. It supports TCP profiles using TLS or
+REALITY. The app bundle uses ad hoc signing for local development.
+Upload and download speeds show bytes handled by the local proxy. The
+language menu offers English, Thai, and Chinese.
+
+A system-wide VPN and automatic per-app routing are outside this build.

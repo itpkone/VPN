@@ -1,0 +1,41 @@
+# Node.js
+node_modules/
+dist/
+.env
+npm-debug.log*
+
+# TypeScript
+*.tsbuildinfo
+
+# PyInstaller / Python build (เผื่อมี GUI Python)
+__pycache__/
+*.py[cod]
+*.pyo
+*.spec
+build/
+*.exe
+*.log
+
+# VSCode / JetBrains / IDE
+.vscode/
+.idea/
+
+# System files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# VPN config / Generated client
+client_config/
+*.ovpn
+*.conf
+
+# Shell script artifacts
+*.sh~
+
+# Optional - ignore output zip/installers
+*.zip
+*.msi
+
+# Log files
+*.log

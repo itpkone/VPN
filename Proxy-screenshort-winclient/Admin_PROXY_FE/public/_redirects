@@ -1,0 +1,10 @@
+# Cloudflare Pages SPA fallback.
+#
+# Without this, navigating directly to /user-manage, /servers, /groups, …
+# returns 404 → Cloudflare's HTML error page → the browser sees MIME=text/html
+# for what should be a JS module and refuses to load it ("Expected a
+# JavaScript-or-Wasm module script"). Real static assets (dist/assets/*.js,
+# *.css, favicon, etc.) still hit the filesystem first; this rule only
+# matches paths that nothing else handled, which is what SPA routing needs.
+
+/*    /index.html   200
