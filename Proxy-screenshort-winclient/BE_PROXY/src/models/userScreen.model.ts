@@ -47,7 +47,7 @@ const UserScreenSchema = new Schema<IUserScreen>(
       validate: {
         validator: (v: string[]) =>
           Array.isArray(v) && v.length > 0,
-        message: 'keys must contain at least one R2 key',
+        message: 'keys must contain at least one storage reference',
       },
     },
   },

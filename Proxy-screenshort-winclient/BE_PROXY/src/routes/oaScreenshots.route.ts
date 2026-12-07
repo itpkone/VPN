@@ -1,4 +1,5 @@
 import type { FastifyInstance } from 'fastify';
+import { hasOssScreenshotStorage, screenshotFiles } from '../utils/screenshotStorage';
 import { UserModel } from '../models/user.model';
 import { WebsiteModel } from '../models/website.model';
 import { UserScreen } from '../models/userScreen.model';
@@ -39,11 +40,14 @@ export default async function oaScreenshotsRoutes(app: FastifyInstance) {
         const end = new Date(`${endDate}T23:59:59.999+07:00`);
         if (end < start || end.getTime() - start.getTime() >= 31 * 86400000) return reply.code(400).send({ error: 'invalid_query' });
         let target;
-        let mediaBase: URL;
+        let mediaBase: URL | undefined;
         try {
             target = brandId ? parseTargets(process.env.OA_SYNC_TARGETS)[brandId.toLowerCase()] : undefined;
-            mediaBase = new URL(process.env.R2_PUBLIC ?? '');
-            if (mediaBase.protocol !== 'https:' || mediaBase.username || mediaBase.password) throw new Error();
+            if (process.env.R2_PUBLIC) {
+                mediaBase = new URL(process.env.R2_PUBLIC);
+                if (mediaBase.protocol !== 'https:' || mediaBase.username || mediaBase.password) throw new Error();
+            }
+            if (!mediaBase && !hasOssScreenshotStorage()) throw new Error();
         } catch { return reply.code(503).send({ error: 'screenshots_not_configured' }); }
         const pageSize = 20;
         const empty = { matched: false, items: [], total: 0, page, pageSize };
@@ -72,13 +76,10 @@ export default async function oaScreenshotsRoutes(app: FastifyInstance) {
                 UserScreen.find(filter).select('_id createdAt files').sort({ createdAt: -1, _id: -1 }).skip((page - 1) * pageSize).limit(pageSize).lean().exec(),
                 UserScreen.countDocuments(filter).exec(),
             ]);
-            const items = rows.map(row => ({
+            const items = await Promise.all(rows.map(async row => ({
                 id: String(row._id), createdAt: row.createdAt.toISOString(),
-                files: row.files.slice(0, 20).flatMap(file => {
-                    const original = mediaUrl(file.file, mediaBase);
-                    return original ? [{ file: original, thumbnail: mediaUrl(file.thumbnail, mediaBase) ?? original }] : [];
-                }),
-            }));
+                files: await screenshotFiles(row.files.slice(0, 20), value => mediaBase ? mediaUrl(value, mediaBase) : null),
+            })));
             return { matched: true, items, total, page, pageSize };
         } catch { return reply.code(503).send({ error: 'screenshots_unavailable' }); }
     });

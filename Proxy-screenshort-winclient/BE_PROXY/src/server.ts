@@ -18,16 +18,19 @@ const start = async () => {
   try {
     await connectMongo();
 
+    const frontendOrigins = new Set([
+      'https://okproxy-v2.pages.dev',
+      'https://ok-vpn.okacework.com',
+      ...(process.env.CORS_ALLOWED_ORIGINS ?? '').split(',').map(value => value.trim()).filter(Boolean),
+    ]);
+
     await app.register(cors, {
       origin: (origin, cb) => {
         // ไม่มี origin (เช่น curl / Postman) => ปล่อยผ่าน
         if (!origin) return cb(null, true);
 
         const isLocalhost = /^https?:\/\/localhost(:\d+)?$/.test(origin);
-        const isOkProxy_v2 = origin === 'https://okproxy-v2.pages.dev';
-        const isOkVpnOkacework = origin === 'https://ok-vpn.okacework.com';
-
-        if (isLocalhost || isOkProxy_v2 || isOkVpnOkacework) {
+        if (isLocalhost || frontendOrigins.has(origin)) {
           return cb(null, true);
         }
 
