@@ -26,24 +26,22 @@ const start = async () => {
     await loadVpnCheckLimit();
 
     const frontendOrigins = new Set([
-      'https://okproxy-v2.pages.dev',
-      'https://ok-vpn.okacework.com',
       'https://pkoneproxy-admin.x1288.site',
       ...(process.env.CORS_ALLOWED_ORIGINS ?? '').split(',').map(value => value.trim()).filter(Boolean),
     ]);
 
     await app.register(cors, {
-      origin: frontendOrigins.has('*') ? '*' : (origin, cb) => {
+      origin: (origin, cb) => {
         // ไม่มี origin (เช่น curl / Postman) => ปล่อยผ่าน
         if (!origin) return cb(null, true);
 
-        const isLocalhost = /^https?:\/\/localhost(:\d+)?$/.test(origin);
+        const isLocalhost = env.NODE_ENV !== 'production' && /^https?:\/\/localhost(:\d+)?$/.test(origin);
         if (isLocalhost || frontendOrigins.has(origin)) {
           return cb(null, true);
         }
 
         // origin อื่นไม่ให้ผ่าน
-        cb(new Error('Not allowed by CORS'), false);
+        cb(null, false);
       },
       methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS']
     });

@@ -49,6 +49,7 @@ namespace MyProxyApp.Gui.Services
             {
                 "TH" => GetThaiStrings(),
                 "ZH" => GetChineseStrings(),
+                "ID" => GetIndonesianStrings(),
                 _ => GetEnglishStrings()
             };
         }
@@ -115,6 +116,65 @@ namespace MyProxyApp.Gui.Services
                 { "English", "English" },
                 { "Thai", "Thai" },
                 { "Chinese", "Chinese" }
+            };
+        }
+
+        private static Dictionary<string, string> GetIndonesianStrings()
+        {
+            return new Dictionary<string, string>
+            {
+                { "AppName", "OKProxy" },
+                { "Username", "Nama pengguna" },
+                { "PleaseWait", "Mohon tunggu..." },
+                { "Connected", "Terhubung" },
+                { "Disconnected", "Terputus" },
+                { "Connecting", "Menghubungkan..." },
+                { "WaitingForNetwork", "Menunggu jaringan..." },
+                { "EnterUsernamePrompt", "Masukkan nama pengguna Anda" },
+                { "InvalidUser", "Pengguna tidak valid" },
+                { "OutsideWorkingHours", "Di luar jam kerja" },
+                { "DeviceMismatch", "Akun ini terikat ke perangkat lain. Hubungi admin." },
+                { "ServerNotFound", "Server tidak ditemukan" },
+                { "InvalidProxyUrl", "URL proksi tidak valid" },
+                { "ErrorTitle", "Kesalahan" },
+                { "FailedToStartProxy", "Gagal memulai proksi: {0}" },
+                { "ErrorStopping", "Gagal menghentikan proksi: {0}" },
+                { "CannotReachServer", "Server tidak dapat dihubungi. Periksa koneksi internet." },
+                { "ServerError", "Kesalahan server ({0})" },
+                { "BadServerResponse", "Respons server tidak valid" },
+                { "OtpTitle", "Autentikasi dua faktor" },
+                { "OtpScanInstruction", "Pindai kode QR ini dengan Google Authenticator, lalu masukkan kode 6 digit." },
+                { "OtpEnterInstruction", "Masukkan kode 6 digit dari Google Authenticator." },
+                { "OtpSecretLabel", "Atau masukkan kunci ini secara manual:" },
+                { "OtpConnect", "Verifikasi dan hubungkan" },
+                { "OtpInvalid", "Kode tidak valid atau sudah kedaluwarsa. Coba lagi." },
+                { "OtpReused", "Kode ini sudah digunakan. Tunggu kode berikutnya (sekitar 30 detik)." },
+                { "OtpLocked", "Terlalu banyak percobaan gagal. Tunggu beberapa menit, lalu coba lagi." },
+                { "SelectApps", "Pilih browser" },
+                { "AllAppsUseProxy", "Semua browser menggunakan proksi" },
+                { "AppsSelected", "{0} browser dipilih" },
+                { "SelectBrowsers", "Pilih browser" },
+                { "ChooseBrowsers", "Pilih browser yang akan menggunakan proksi" },
+                { "NoAppsSelected", "Belum ada browser yang dipilih" },
+                { "AppsSelectedCount", "{0} browser dipilih" },
+                { "OnlySelectedBrowsers", "Hanya browser yang dipilih akan menggunakan proksi" },
+                { "SelectAtLeastOneApp", "Pilih setidaknya satu browser untuk menggunakan proksi" },
+                { "Apply", "Terapkan" },
+                { "Cancel", "Batal" },
+                { "SelectTargets", "Pilih browser atau aplikasi" },
+                { "ChooseTargets", "Pilih setidaknya satu browser atau aplikasi untuk menggunakan proksi" },
+                { "NoTargetsSelected", "Pilih setidaknya satu browser atau aplikasi" },
+                { "TargetsSelectedCount", "{0} item dipilih" },
+                { "OnlySelectedTargets", "Hanya browser dan aplikasi yang dipilih akan menggunakan proksi" },
+                { "SelectAtLeastOneTargetApp", "Pilih setidaknya satu browser atau aplikasi sebelum menghubungkan" },
+                { "AddApp", "Tambah aplikasi" },
+                { "CustomApp", "Aplikasi lain" },
+                { "NotInstalled", "Belum terpasang" },
+                { "BrowseForApp", "Pilih aplikasi" },
+                { "Language", "Bahasa" },
+                { "English", "Inggris" },
+                { "Thai", "Thai" },
+                { "Chinese", "Mandarin" },
             };
         }
 

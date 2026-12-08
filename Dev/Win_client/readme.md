@@ -20,3 +20,7 @@ node releases/sign-update.mjs 1.5.3 OKProxy_Setup_v1.5.3.exe /secure/update-priv
 ```
 
 Both clients check their feed before starting a VPN connection. A signed minimum version higher than the installed version blocks new connections and offers the update. If the feed becomes unreachable, the client keeps enforcing the highest minimum it saw during that app session. A fresh process can connect while the feed is unreachable. Keep the minimum unset for optional Windows updates. Existing builds that lack enforcement must first be upgraded manually.
+
+### Build the Windows installer
+
+On Windows, with the .NET SDK and Inno Setup 6 installed, run `powershell -ExecutionPolicy Bypass -File .\build-installer.ps1` from this directory. The script publishes into a temporary directory and creates `releases\OKProxy_Setup_v<version>_win-x64.exe`. Distribute the installer to users. Use that same installer for the signed update manifest.
