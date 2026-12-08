@@ -24,6 +24,12 @@ final class ProxySession: ObservableObject {
     private var process: Process?
     private var generation = UUID()
 
+    private let systemProxy = SystemProxy()
+
+    init() {
+        do { try systemProxy.restore() } catch { status = error.localizedDescription }
+    }
+
     func connect() {
         let accountName = username.trimmingCharacters(in: .whitespacesAndNewlines)
         let code = otp.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -75,6 +81,10 @@ final class ProxySession: ObservableObject {
                 guard listening, process?.isRunning == true else {
                     throw ProxyError("The local proxy could not start.")
                 }
+                status = "Checking VPN connection…"
+                try await SystemProxy.verifyTunnel()
+                try Task.checkCancellation()
+                try systemProxy.enable()
                 connectedAt = Date()
                 ready = true
                 status = "Local proxy ready"
@@ -130,6 +140,8 @@ final class ProxySession: ObservableObject {
         generation = UUID()
         operation?.cancel()
         operation = nil
+        var finalMessage = message
+        do { try systemProxy.restore() } catch { finalMessage = error.localizedDescription }
         if let process, process.isRunning { process.terminate() }
         process = nil
         trafficTask?.cancel()
@@ -139,13 +151,13 @@ final class ProxySession: ObservableObject {
         ready = false
         connectedAt = nil
         active = false
-        status = message
+        status = finalMessage
     }
 
     private func trackTraffic(secret: String) {
         let id = generation
         trafficTask = Task { [weak self] in
-            let configuration = URLSessionConfiguration.ephemeral
+            let configuration = URLSessionConfiguration.okProxyDirect()
             configuration.timeoutIntervalForRequest = 2
             configuration.timeoutIntervalForResource = 3
             let session = URLSession(configuration: configuration)

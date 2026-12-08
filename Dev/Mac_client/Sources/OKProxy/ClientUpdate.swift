@@ -19,6 +19,7 @@ enum ClientUpdate {
     }
 
     private static var minimumSeen: [Int]?
+    private static let session = URLSession(configuration: .okProxyDirect())
 
     static func check() async throws {
         let bundle = Bundle.main
@@ -32,7 +33,7 @@ enum ClientUpdate {
         do {
             var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData)
             request.timeoutInterval = 15
-            let (bytes, response) = try await URLSession.shared.bytes(for: request)
+            let (bytes, response) = try await session.bytes(for: request)
             guard let http = response as? HTTPURLResponse, http.statusCode == 200, http.url == url else {
                 throw ProxyError("Update feed unavailable.")
             }
@@ -82,7 +83,7 @@ enum ClientUpdate {
         alert.addButton(withTitle: "Later")
         guard alert.runModal() == .alertFirstButtonReturn else { return }
 
-        let (temporaryFile, response) = try await URLSession.shared.download(from: downloadURL)
+        let (temporaryFile, response) = try await session.download(from: downloadURL)
         defer { try? FileManager.default.removeItem(at: temporaryFile) }
         guard let http = response as? HTTPURLResponse, http.statusCode == 200, http.url == downloadURL,
               try temporaryFile.resourceValues(forKeys: [.fileSizeKey]).fileSize == release.Size else {

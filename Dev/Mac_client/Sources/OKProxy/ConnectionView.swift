@@ -69,7 +69,7 @@ struct ConnectionView: View {
         }
         .sheet(isPresented: $session.showsProxySettings) {
             VStack(alignment: .leading, spacing: 14) {
-                Text(t("Select Browsers / Apps")).font(.headline)
+                Text(t("Browser and app setup")).font(.headline)
                 Text("Chrome")
                     .font(.subheadline.weight(.semibold))
                 Text(t("Open the OKProxy extension in the Chrome profile you want to use. Choose Enable OKProxy when the local proxy is ready."))
@@ -227,7 +227,7 @@ struct ConnectionView: View {
                     .frame(width: 30, height: 30)
                     .background(Color(white: 0.10), in: RoundedRectangle(cornerRadius: 8))
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(t("Select Browsers / Apps")).font(.callout.weight(.semibold))
+                    Text(t("Browser and app setup")).font(.callout.weight(.semibold))
                     Text(t("Chrome extension or manual setup")).font(.caption).foregroundStyle(.secondary)
                 }
                 Spacer()

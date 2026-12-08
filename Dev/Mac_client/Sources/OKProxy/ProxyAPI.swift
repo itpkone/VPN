@@ -1,9 +1,25 @@
+import CFNetwork
 import Foundation
 
 struct ProxyError: LocalizedError {
     let message: String
     init(_ message: String) { self.message = message }
     var errorDescription: String? { message }
+}
+
+extension URLSessionConfiguration {
+    static func okProxyDirect() -> URLSessionConfiguration {
+        let configuration = URLSessionConfiguration.ephemeral
+        // The local SOCKS listener is unavailable until account checks finish.
+        configuration.connectionProxyDictionary = [
+            kCFNetworkProxiesSOCKSEnable as String: 0,
+            kCFNetworkProxiesHTTPEnable as String: 0,
+            kCFNetworkProxiesHTTPSEnable as String: 0,
+            kCFNetworkProxiesProxyAutoConfigEnable as String: 0,
+            kCFNetworkProxiesProxyAutoDiscoveryEnable as String: 0,
+        ]
+        return configuration
+    }
 }
 
 struct ProxyAPI {
@@ -82,7 +98,7 @@ struct ProxyAPI {
         components.queryItems = query
         guard let url = components.url else { throw ProxyError("Could not prepare the sign-in request.") }
 
-        let configuration = URLSessionConfiguration.ephemeral
+        let configuration = URLSessionConfiguration.okProxyDirect()
         configuration.urlCache = nil
         configuration.timeoutIntervalForRequest = 8
         configuration.timeoutIntervalForResource = 12

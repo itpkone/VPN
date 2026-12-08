@@ -1,4 +1,3 @@
-import { pkoneWebsiteOptions } from "../utils/websiteAssignments";
 import React, { useEffect, useState } from "react";
 import {
   Box, Button, Paper, Table, TableBody,TableCell, TableContainer,
@@ -188,7 +187,7 @@ const AdminManagement: React.FC = () => {
           alignItems: "center",
           mb: 2
         }}>
-          <Button variant="contained" color="primary" onClick={() => { setSelectedWebsites(pkoneWebsiteOptions(availableWebsites).map(website => website._id)); setOpenCreate(true); }}>
+          <Button variant="contained" color="primary" onClick={() => setOpenCreate(true)}>
             <AddIcon sx={{ mr: 1 }} />{t('adminManagement.createAdmin')}
           </Button>
 

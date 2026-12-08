@@ -1,4 +1,3 @@
-import { pkoneWebsiteOptions } from "../utils/websiteAssignments";
 import React, { useEffect, useMemo, useState } from "react";
 import {
   Box, Button, Paper, Table, TableBody, TableCell, TableContainer, Switch,
@@ -341,7 +340,7 @@ const UserManagement: React.FC<{ accountType?: "user" | "admin" }> = ({ accountT
         <Box sx={{ width: "100%", display: "flex", justifyContent: "space-between", alignItems: "center", mb: 2 }}>
           {canCreateAcc && (
             <Box sx={{ display: "flex", gap: 2 }}>
-              <Button variant="contained" color="primary" sx={{ mb: 2 }} onClick={() => { setFormError(""); setSelectedWebsites(pkoneWebsiteOptions(availableWebsites).map(website => website._id)); setOpenCreate(true); }} >
+              <Button variant="contained" color="primary" sx={{ mb: 2 }} onClick={() => { setFormError(""); setOpenCreate(true); }} >
                 <AddIcon sx={{ mr: 1 }} />{t(accountType === 'user' ? 'userManagement.createUser' : 'userManagement.createAdmin')}
               </Button>
             </Box>

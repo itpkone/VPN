@@ -1,4 +1,3 @@
-import { pkoneWebsiteOptions } from "../utils/websiteAssignments";
 import React, { useEffect, useMemo, useState } from "react";
 import {
     Box,
@@ -202,7 +201,6 @@ const GroupManagement: React.FC = () => {
 
     const openCreateModal = async () => {
         resetForm();
-        setSelectedWebsites(pkoneWebsiteOptions(availableWebsites).map(website => website._id));
         setOpenCreate(true);
 
         // ✅ load dropdown options

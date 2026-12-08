@@ -41,7 +41,7 @@ enum AppLanguage: String, CaseIterable {
         "Local proxy ready": ("พร็อกซีพร้อมใช้งาน", "本地代理已就绪", "Proksi lokal siap"),
         "Download": ("ดาวน์โหลด", "下载", "Unduh"),
         "Upload": ("อัปโหลด", "上传", "Unggah"),
-        "Select Browsers / Apps": ("เลือกเบราว์เซอร์ / แอป", "选择浏览器 / 应用", "Pilih browser atau aplikasi"),
+        "Browser and app setup": ("ตั้งค่าเบราว์เซอร์และแอป", "浏览器和应用设置", "Pengaturan browser dan aplikasi"),
         "Chrome extension or manual setup": ("ส่วนขยาย Chrome หรือตั้งค่าด้วยตนเอง", "Chrome 扩展或手动配置", "Ekstensi Chrome atau pengaturan manual"),
         "Open the OKProxy extension in the Chrome profile you want to use. Choose Enable OKProxy when the local proxy is ready.": ("เปิดส่วนขยาย OKProxy ในโปรไฟล์ Chrome ที่ต้องการ แล้วเปิดใช้งานเมื่อพร็อกซีพร้อม", "在要使用的 Chrome 个人资料中打开 OKProxy 扩展。本地代理就绪后启用 OKProxy。", "Buka ekstensi OKProxy di profil Chrome yang ingin digunakan. Pilih Aktifkan OKProxy setelah proksi lokal siap."),
         "Other browsers and apps": ("เบราว์เซอร์และแอปอื่น ๆ", "其他浏览器和应用", "Browser dan aplikasi lain"),
