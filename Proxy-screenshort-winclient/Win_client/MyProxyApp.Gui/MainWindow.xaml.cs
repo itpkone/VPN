@@ -1179,84 +1179,38 @@ namespace MyProxyApp.Gui
 
             var stackPanel = new StackPanel();
 
-            // English option
-            var enPanel = new StackPanel { Orientation = Orientation.Horizontal };
-            var enFlagBorder = new Border { Width = 20, Height = 14, CornerRadius = new CornerRadius(2), ClipToBounds = true, Margin = new Thickness(0, 0, 8, 0) };
-            var enFlagImage = new Image { Stretch = Stretch.UniformToFill };
-            try { enFlagImage.Source = new BitmapImage(new Uri("https://flagcdn.com/w40/gb.png")); } catch { }
-            enFlagBorder.Child = enFlagImage;
-            var enText = new TextBlock { Text = "English", VerticalAlignment = VerticalAlignment.Center };
-            enPanel.Children.Add(enFlagBorder);
-            enPanel.Children.Add(enText);
-
-            var enButton = new Button
-            {
-                Content = enPanel,
-                Background = Brushes.Transparent,
-                Foreground = new SolidColorBrush(Color.FromRgb(248, 250, 252)),
-                BorderThickness = new Thickness(0),
-                Padding = new Thickness(12, 8, 12, 8),
-                HorizontalContentAlignment = HorizontalAlignment.Left,
-                Cursor = Cursors.Hand
-            };
-            enButton.Click += (s, args) => { _lang.SetLanguage("EN"); popup.IsOpen = false; };
-
-            // Thai option
-            var thPanel = new StackPanel { Orientation = Orientation.Horizontal };
-            var thFlagBorder = new Border { Width = 20, Height = 14, CornerRadius = new CornerRadius(2), ClipToBounds = true, Margin = new Thickness(0, 0, 8, 0) };
-            var thFlagImage = new Image { Stretch = Stretch.UniformToFill };
-            try { thFlagImage.Source = new BitmapImage(new Uri("https://flagcdn.com/w40/th.png")); } catch { }
-            thFlagBorder.Child = thFlagImage;
-            var thText = new TextBlock { Text = "Thai", VerticalAlignment = VerticalAlignment.Center };
-            thPanel.Children.Add(thFlagBorder);
-            thPanel.Children.Add(thText);
-
-            var thButton = new Button
-            {
-                Content = thPanel,
-                Background = Brushes.Transparent,
-                Foreground = new SolidColorBrush(Color.FromRgb(248, 250, 252)),
-                BorderThickness = new Thickness(0),
-                Padding = new Thickness(12, 8, 12, 8),
-                HorizontalContentAlignment = HorizontalAlignment.Left,
-                Cursor = Cursors.Hand
-            };
-            thButton.Click += (s, args) => { _lang.SetLanguage("TH"); popup.IsOpen = false; };
-
-            // Chinese option
-            var zhPanel = new StackPanel { Orientation = Orientation.Horizontal };
-            var zhFlagBorder = new Border { Width = 20, Height = 14, CornerRadius = new CornerRadius(2), ClipToBounds = true, Margin = new Thickness(0, 0, 8, 0) };
-            var zhFlagImage = new Image { Stretch = Stretch.UniformToFill };
-            try { zhFlagImage.Source = new BitmapImage(new Uri("https://flagcdn.com/w40/cn.png")); } catch { }
-            zhFlagBorder.Child = zhFlagImage;
-            var zhText = new TextBlock { Text = "中文", VerticalAlignment = VerticalAlignment.Center };
-            zhPanel.Children.Add(zhFlagBorder);
-            zhPanel.Children.Add(zhText);
-
-            var zhButton = new Button
-            {
-                Content = zhPanel,
-                Background = Brushes.Transparent,
-                Foreground = new SolidColorBrush(Color.FromRgb(248, 250, 252)),
-                BorderThickness = new Thickness(0),
-                Padding = new Thickness(12, 8, 12, 8),
-                HorizontalContentAlignment = HorizontalAlignment.Left,
-                Cursor = Cursors.Hand
-            };
-            zhButton.Click += (s, args) => { _lang.SetLanguage("ZH"); popup.IsOpen = false; };
-
-            // Highlight currently active language
             var activeBrush = new SolidColorBrush(Color.FromRgb(50, 205, 50));
-            switch (_lang.CurrentLanguage)
+            foreach (var (code, country, label) in new[]
             {
-                case "TH": thButton.Background = activeBrush; break;
-                case "ZH": zhButton.Background = activeBrush; break;
-                default:   enButton.Background = activeBrush; break;
-            }
+                ("EN", "gb", "English"),
+                ("TH", "th", "Thai"),
+                ("ZH", "cn", "中文"),
+                ("ID", "id", "Indonesia"),
+            })
+            {
+                var panel = new StackPanel { Orientation = Orientation.Horizontal };
+                var flag = new Image { Stretch = Stretch.UniformToFill };
+                try { flag.Source = new BitmapImage(new Uri($"https://flagcdn.com/w40/{country}.png")); } catch { }
+                panel.Children.Add(new Border
+                {
+                    Width = 20, Height = 14, CornerRadius = new CornerRadius(2),
+                    ClipToBounds = true, Margin = new Thickness(0, 0, 8, 0), Child = flag,
+                });
+                panel.Children.Add(new TextBlock { Text = label, VerticalAlignment = VerticalAlignment.Center });
 
-            stackPanel.Children.Add(enButton);
-            stackPanel.Children.Add(thButton);
-            stackPanel.Children.Add(zhButton);
+                var option = new Button
+                {
+                    Content = panel,
+                    Background = _lang.CurrentLanguage == code ? activeBrush : Brushes.Transparent,
+                    Foreground = new SolidColorBrush(Color.FromRgb(248, 250, 252)),
+                    BorderThickness = new Thickness(0),
+                    Padding = new Thickness(12, 8, 12, 8),
+                    HorizontalContentAlignment = HorizontalAlignment.Left,
+                    Cursor = Cursors.Hand,
+                };
+                option.Click += (s, args) => { _lang.SetLanguage(code); popup.IsOpen = false; };
+                stackPanel.Children.Add(option);
+            }
             border.Child = stackPanel;
             popup.Child = border;
             popup.IsOpen = true;
@@ -1273,6 +1227,7 @@ namespace MyProxyApp.Gui
             {
                 "TH" => "https://flagcdn.com/w40/th.png",
                 "ZH" => "https://flagcdn.com/w40/cn.png",
+                "ID" => "https://flagcdn.com/w40/id.png",
                 _    => "https://flagcdn.com/w40/gb.png",
             };
 

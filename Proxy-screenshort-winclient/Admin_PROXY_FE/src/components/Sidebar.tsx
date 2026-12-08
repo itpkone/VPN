@@ -114,7 +114,8 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
                   sx={{ ml: 2, cursor: "pointer" }}
                   component="img"
                   src={logo}
-                  width={100}
+                  alt="PKONE"
+                  width={120}
                   draggable={false}
                 />
               </Link>

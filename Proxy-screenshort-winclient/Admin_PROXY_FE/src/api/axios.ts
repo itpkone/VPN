@@ -52,7 +52,7 @@ axiosInstance.interceptors.response.use(
       });
       if (status === 401) {
         localStorage.clear();
-        setTimeout(() => window.location.replace("/login"), 2000);
+        setTimeout(() => window.location.replace("/"), 2000);
       }
     } else {
       Swal.fire({

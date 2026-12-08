@@ -1,5 +1,5 @@
-import React from "react";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import React, { useLayoutEffect, useState } from "react";
+import { MemoryRouter, Routes, Route, Navigate } from "react-router-dom";
 import Login from "../pages/Login";
 import Dashboard from "../pages/Dashboard";
 import UserManagement from "../pages/UserManagement";
@@ -12,8 +12,17 @@ import WebsiteManagement from "../pages/WebsiteManagement";
 import ProtectedRoute from "../components/ProtectedRoute";
 
 const AppRoutes: React.FC = () => {
+  const [initialRoute] = useState(() => {
+    const { pathname, search, hash } = window.location;
+    return pathname + search + hash;
+  });
+
+  useLayoutEffect(() => {
+    if (initialRoute !== "/") window.history.replaceState(window.history.state, "", "/");
+  }, [initialRoute]);
+
   return (
-    <BrowserRouter>
+    <MemoryRouter initialEntries={[initialRoute]}>
       <Routes>
         <Route path="/login" element={<Login />} />
         {/* Dashboard — lives at / and shows server status tiles first */}
@@ -90,7 +99,7 @@ const AppRoutes: React.FC = () => {
         />
         <Route path="*" element={<Navigate to="/login" />} />
       </Routes>
-    </BrowserRouter>
+    </MemoryRouter>
   );
 };
 

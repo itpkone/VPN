@@ -1,3 +1,4 @@
+import { pkoneWebsiteOptions } from "../utils/websiteAssignments";
 import React, { useMemo, useState } from "react";
 import {
     Dialog,
@@ -191,7 +192,7 @@ const GroupFormModal: React.FC<Props> = ({
                 <Typography variant="subtitle1" sx={{ mt: 2 }}>
                     {t('form.assignWebsites')}
                 </Typography>
-                {availableWebsites.map((w) => (
+                {pkoneWebsiteOptions(availableWebsites).map((w) => (
                     <FormControlLabel
                         key={w._id}
                         control={

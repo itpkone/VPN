@@ -1,3 +1,4 @@
+import { pkoneWebsiteOptions } from "../utils/websiteAssignments";
 import React from "react";
 import {
   Dialog, DialogTitle, DialogContent, DialogActions, TextField, Button,
@@ -125,7 +126,7 @@ const AdminFormModal: React.FC<Props> = ({
           {t('form.assignWebsites')}
         </Typography>
 
-        {availableWebsites.map((w) => (
+        {pkoneWebsiteOptions(availableWebsites).map((w) => (
           <FormControlLabel
             key={w._id}
             control={

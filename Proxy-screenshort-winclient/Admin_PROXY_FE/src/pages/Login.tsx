@@ -104,7 +104,7 @@ const Login: React.FC = () => {
       }}
     >
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 3, mb: 2 }}>
-        <Box component={"img"} src={logo} draggable={false} width={100} />
+        <Box component={"img"} src={logo} alt="PKONE" draggable={false} width={120} />
         <Typography variant="h4" sx={{ fontWeight: 'bold' }}>
           {t('login.title')}
         </Typography>
