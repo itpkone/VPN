@@ -12,7 +12,7 @@ namespace MyProxyApp.Gui.Services
 {
     public static class AppConfig
     {
-        public static string BeProxyUrl { get; private set; } = "https://ok-proxy-v2-n.route-node.com";
+        public static string BeProxyUrl { get; private set; } = "https://pkoneproxy-api.x1288.site";
         public static string AppName { get; private set; } = "OKProxy";
         public static string AppVersion { get; private set; } = "v1.5.1";
 

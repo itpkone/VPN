@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from "react";
 import {
-  Box, Button, Paper, Table, TableBody, TableCell, TableContainer,
+  Alert, Box, Button, TextField, Paper, Table, TableBody, TableCell, TableContainer,
   TableHead, TableRow, IconButton, Pagination, Typography,
 } from "@mui/material";
 import EditIcon from "@mui/icons-material/Edit";
 import AddIcon from "@mui/icons-material/Add";
 import SettingsTwoToneIcon from "@mui/icons-material/SettingsTwoTone";
 import Sidebar from "../components/Sidebar";
-import { getSettings, createSetting, updateSetting } from "../service/setting";
+import { getSettings, createSetting, updateSetting, getVpnRateLimit, saveVpnRateLimit } from "../service/setting";
 import SettingFormModal from "../components/SettingFormModel";
 import type { Setting } from "../types/types";
 import { useTranslation } from "react-i18next";
@@ -24,6 +24,33 @@ const SettingManagement: React.FC = () => {
   const [formInterval, setFormInterval] = useState<number>(30);
   const [sidebarOpen, setSidebarOpen] = useState(true);
 
+  const [backendRelease, setBackendRelease] = useState<string | null>(null);
+  const [vpnLimit, setVpnLimit] = useState("");
+  const [savedVpnLimit, setSavedVpnLimit] = useState<number>();
+  const [savingVpnLimit, setSavingVpnLimit] = useState(false);
+  const [vpnLimitMessage, setVpnLimitMessage] = useState("");
+  const [vpnLimitError, setVpnLimitError] = useState(false);
+  const numericLimit = Number(vpnLimit);
+  const validLimit = Number.isInteger(numericLimit) && numericLimit >= 300 && numericLimit <= 3000;
+
+  const handleSaveVpnLimit = async () => {
+    if (!validLimit) return;
+    setSavingVpnLimit(true);
+    setVpnLimitMessage("");
+    try {
+      const saved = await saveVpnRateLimit(numericLimit);
+      setSavedVpnLimit(saved);
+      setVpnLimit(String(saved));
+      setVpnLimitError(false);
+      setVpnLimitMessage("VPN rate limit saved.");
+    } catch {
+      setVpnLimitError(true);
+      setVpnLimitMessage("Could not save the VPN rate limit.");
+    } finally {
+      setSavingVpnLimit(false);
+    }
+  };
+
   const fetchSettings = async () => {
     try {
       const res: any = await getSettings();
@@ -35,6 +62,14 @@ const SettingManagement: React.FC = () => {
 
   useEffect(() => {
     fetchSettings();
+    getVpnRateLimit().then(({ requestsPerMinute, release }) => {
+      setSavedVpnLimit(requestsPerMinute);
+      setVpnLimit(String(requestsPerMinute));
+      setBackendRelease(release);
+    }).catch(() => {
+      setVpnLimitError(true);
+      setVpnLimitMessage("Could not load the VPN rate limit.");
+    });
   }, []);
 
   const start = (page - 1) * rowsPerPage;
@@ -101,6 +136,33 @@ const SettingManagement: React.FC = () => {
             </Button>
           )}
         </Box>
+
+        <Paper sx={{ p: 2, mb: 2 }}>
+          <Typography variant="h6">VPN rate limit</Typography>
+          <Typography variant="body2" color="text.secondary" mb={2}>
+            Backend release {backendRelease ?? "unavailable"}
+          </Typography>
+          <Box sx={{ display: "flex", flexWrap: "wrap", alignItems: "flex-start", gap: 2 }}>
+            <TextField
+              label="Check-user requests per minute per IP"
+              type="number"
+              value={vpnLimit}
+              disabled={savedVpnLimit === undefined || savingVpnLimit}
+              onChange={event => { setVpnLimit(event.target.value); setVpnLimitMessage(""); }}
+              error={savedVpnLimit !== undefined && !validLimit}
+              helperText="300 to 3,000 requests. Default is 600."
+              sx={{ width: 320, maxWidth: "100%" }}
+            />
+            <Button
+              variant="contained"
+              disabled={!validLimit || savedVpnLimit === undefined || numericLimit === savedVpnLimit || savingVpnLimit}
+              onClick={handleSaveVpnLimit}
+            >
+              {t('common.save')}
+            </Button>
+          </Box>
+          {vpnLimitMessage && <Alert severity={vpnLimitError ? "error" : "success"} sx={{ mt: 2 }}>{vpnLimitMessage}</Alert>}
+        </Paper>
 
         <TableContainer component={Paper} sx={{ width: "100%", overflowX: "auto", mt: 2 }}>
           <Table sx={{ minWidth: 650 }}>

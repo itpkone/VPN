@@ -37,3 +37,13 @@ export const deleteSetting = async (id?: string): Promise<ApiResponse> => {
         throw new Error("Failed to delete setting.");
     }
 };
+
+export const getVpnRateLimit = async (): Promise<{ requestsPerMinute: number; release: string | null }> => {
+    const { data } = await axiosInstance.get<ApiResponse>(path + '/vpn-rate-limit');
+    return data.data;
+};
+
+export const saveVpnRateLimit = async (requestsPerMinute: number): Promise<number> => {
+    const { data } = await axiosInstance.patch<ApiResponse>(path + '/vpn-rate-limit', { requestsPerMinute });
+    return data.data.requestsPerMinute;
+};

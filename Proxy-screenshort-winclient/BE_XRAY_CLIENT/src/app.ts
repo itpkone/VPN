@@ -30,8 +30,8 @@ export function buildApp() {
     max: Number(process.env.RATE_LIMIT_MAX) || 100,
     timeWindow: process.env.RATE_LIMIT_WINDOW || "1 minute",
     allowList: (req: any) => {
-      // Skip rate limit for internal calls from BE_PROXY (authed via apiKey)
-      return req.url.startsWith("/health");
+      // Only minimal liveness is exempt from rate limiting.
+      return req.url.split("?")[0] === "/health/live";
     },
   });
 

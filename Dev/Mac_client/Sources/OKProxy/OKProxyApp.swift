@@ -42,6 +42,8 @@ final class ProxySession: ObservableObject {
         let statsSecret = UUID().uuidString
         operation = Task { [self] in
             do {
+                try await ClientUpdate.check()
+                try Task.checkCancellation()
                 let executable = try SingBox.executable()
                 let account = try await api.check(username: accountName, otp: code, manual: true)
                 try Task.checkCancellation()
