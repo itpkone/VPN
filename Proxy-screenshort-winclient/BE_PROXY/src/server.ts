@@ -12,22 +12,33 @@ import { ensureDefaultAdmin } from './helpers/ensureDefaultAdmin';
 import { startCleanScreenshotCron } from './cron/cleanScreenshot.cron';
 import { rolloutOptions, runStartupTasks } from './utils/safeRollout';
 
-const app = Fastify({ logger: true, trustProxy: true });
+import { loadVpnCheckLimit } from './services/vpnRateLimit.service';
+import { trustedProxies } from './utils/trustedProxies';
+
+const app = Fastify({
+  logger: true,
+  trustProxy: trustedProxies(process.env.TRUSTED_PROXY_CIDRS ?? '127.0.0.1,::1'),
+});
 
 const start = async () => {
   try {
     await connectMongo();
+    await loadVpnCheckLimit();
+
+    const frontendOrigins = new Set([
+      'https://okproxy-v2.pages.dev',
+      'https://ok-vpn.okacework.com',
+      'https://pkoneproxy-admin.x1288.site',
+      ...(process.env.CORS_ALLOWED_ORIGINS ?? '').split(',').map(value => value.trim()).filter(Boolean),
+    ]);
 
     await app.register(cors, {
-      origin: (origin, cb) => {
+      origin: frontendOrigins.has('*') ? '*' : (origin, cb) => {
         // ไม่มี origin (เช่น curl / Postman) => ปล่อยผ่าน
         if (!origin) return cb(null, true);
 
         const isLocalhost = /^https?:\/\/localhost(:\d+)?$/.test(origin);
-        const isOkProxy_v2 = origin === 'https://okproxy-v2.pages.dev';
-        const isOkVpnOkacework = origin === 'https://ok-vpn.okacework.com';
-
-        if (isLocalhost || isOkProxy_v2 || isOkVpnOkacework) {
+        if (isLocalhost || frontendOrigins.has(origin)) {
           return cb(null, true);
         }
 
@@ -45,8 +56,9 @@ const start = async () => {
       max: 300,
       timeWindow: '1 minute',
       allowList: (req: any) => {
-        // Internal health polling / static assets — don't rate-limit
-        return req.url.startsWith('/assets/') || req.url === '/health';
+        // Health polling — don't rate-limit
+        const pathname = req.url.split('?')[0];
+        return pathname === '/health' || pathname === '/health/live' || pathname === '/health/ready';
       },
     });
 

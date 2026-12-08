@@ -117,7 +117,7 @@ namespace MyProxyApp.Gui.Services
                         {
                             ["type"] = "udp",
                             ["tag"] = "remote",
-                            ["server"] = "1.1.1.1",
+                            ["server"] = "8.8.8.8",
                             ["detour"] = "vless-out",
                         },
                         // Private/loopback domains (LAN hostnames, internal services)
@@ -130,7 +130,7 @@ namespace MyProxyApp.Gui.Services
                         },
                         // Bootstrap — used ONLY for resolving vless-out's server
                         // hostname (xray-*.route-node.com) before the tunnel is up.
-                        // No `detour` → sing-box dials 1.1.1.1:53 directly via the
+                        // No `detour` → sing-box dials 8.8.8.8:53 directly via the
                         // physical NIC (per sing-box UDP DNS docs: "dialer just like
                         // outbound, equivalent to using an empty direct outbound").
                         //
@@ -142,9 +142,9 @@ namespace MyProxyApp.Gui.Services
                         // a 10s timeout → VLESS dial fails → tunnel never comes up,
                         // and the user sees "connected" in the UI but all DNS
                         // through vless-out fails with context deadline exceeded.
-                        // Resolving bootstrap hostnames via 1.1.1.1 directly
+                        // Resolving bootstrap hostnames via 8.8.8.8 directly
                         // sidesteps the broken ISP resolver entirely.
-                        // Bootstrap dials 1.1.1.1 (an IPv4 literal) over UDP,
+                        // Bootstrap dials 8.8.8.8 (an IPv4 literal) over UDP,
                         // so the dial itself never needs DNS or IPv6 — making it
                         // safe even on broken-IPv6 networks. Per-server `strategy`
                         // is NOT a valid field on UDP DNS server in sing-box 1.13
@@ -155,7 +155,7 @@ namespace MyProxyApp.Gui.Services
                         {
                             ["type"] = "udp",
                             ["tag"] = "bootstrap",
-                            ["server"] = "1.1.1.1",
+                            ["server"] = "8.8.8.8",
                             ["server_port"] = 53,
                         },
                     },
@@ -319,7 +319,7 @@ namespace MyProxyApp.Gui.Services
                 // Default resolver for any outbound that dials by domain — used
                 // to resolve vless-out's server hostname BEFORE the tunnel is up.
                 //
-                // "bootstrap" = UDP query to 1.1.1.1 direct via physical NIC,
+                // "bootstrap" = UDP query to 8.8.8.8 direct via physical NIC,
                 // bypassing Windows system DNS. This avoids the failure mode
                 // seen on many Thai ISPs (True, AIS, 3BB, NT) where the
                 // advertised IPv6 DNS is unreachable but Windows picks it first,

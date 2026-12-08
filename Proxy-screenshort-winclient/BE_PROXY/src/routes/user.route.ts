@@ -2,6 +2,7 @@ import { FastifyInstance } from 'fastify';
 import { UserController } from '../controllers/user.controller';
 import { CreateUserInput, ListUsersQuery, UpdateUserInput, BulkCreateInput, UpdateUserConnectedInput, ConnectUsersInput, CheckServerQuery } from '../contracts/user.contracts';
 import { authMiddleware, requireRole } from '../middlewares/auth';
+import { getVpnCheckLimit } from '../services/vpnRateLimit.service';
 import { rateLimit } from '../middlewares/rateLimit';
 
 import { createAdminUserSchema, updateAdminUserSchema } from '../schemas/adminUser.schema';
@@ -58,6 +59,9 @@ export default async function userRoutes(app: FastifyInstance) {
 
     app.get<{ Querystring: CheckServerQuery }>('/check-server', { preHandler: checkUserLimit }, controller.checkServer.bind(controller));
 
-    app.get<{ Querystring: CheckServerQuery }>('/check-user', { preHandler: checkUserLimit }, controller.checkUserStatus.bind(controller));
+    app.get<{ Querystring: CheckServerQuery }>('/check-user', {
+        config: { rateLimit: { max: getVpnCheckLimit, timeWindow: '1 minute' } },
+        preHandler: checkUserLimit,
+    }, controller.checkUserStatus.bind(controller));
 
 }

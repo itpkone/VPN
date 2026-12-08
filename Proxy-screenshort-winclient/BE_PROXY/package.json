@@ -9,6 +9,7 @@
     "@fastify/multipart": "^9.4.0",
     "@fastify/rate-limit": "^10.3.0",
     "@fastify/static": "^9.1.0",
+    "ali-oss": "^6.23.0",
     "axios": "^1.13.2",
     "dotenv": "^17.2.3",
     "fastify": "^5.6.2",
@@ -23,6 +24,7 @@
     "socket.io": "^4.8.3"
   },
   "devDependencies": {
+    "@types/ali-oss": "^6.23.5",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/mime": "^3.0.4",
     "@types/mongoose": "^5.11.96",

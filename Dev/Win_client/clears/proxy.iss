@@ -1,6 +1,6 @@
 #define MyAppId "OKProxyApp"
 #define MyAppName "OKProxy"
-#define MyAppVersion "1.5.1"
+#define MyAppVersion "1.5.2"
 #define MyAppExeName "OK-proxy.exe"
 #ifndef PublishSource
   #define PublishSource "..\publish"
@@ -330,6 +330,11 @@ begin
     AppendInstallLog('Cleanup BAT failed or returned non-zero. ExitCode=' + IntToStr(ResultCode));
 end;
 
+function IsInPlaceUpdate: Boolean;
+begin
+  Result := ExpandConstant('{param:OKPROXYUPDATE|0}') = '1';
+end;
+
 function InitializeSetup: Boolean;
 begin
   Result := True;
@@ -342,6 +347,9 @@ begin
   AppendInstallLog('Temp log path: ' + TempInstallLogPath);
   AppendInstallLog('Target app path not available yet during InitializeSetup');
   AppendInstallLog('==================================================');
+
+  if IsInPlaceUpdate then
+    Exit;
 
   AppendInstallLog('STEP 1: Stop old services / processes / tasks');
   StopAllRelatedServices;
@@ -374,9 +382,12 @@ begin
     AppendInstallLog('=== ssInstall STARTED ===');
     AppendInstallLog('Resolved app path: ' + ExpandConstant('{app}'));
     AppendInstallLog('File installation phase is starting');
-    StopAllRelatedServices;
-    KillAllRelatedProcesses;
-    DeleteAllScheduledTasks;
+    if not IsInPlaceUpdate then
+    begin
+      StopAllRelatedServices;
+      KillAllRelatedProcesses;
+      DeleteAllScheduledTasks;
+    end;
   end
   else if CurStep = ssPostInstall then
   begin

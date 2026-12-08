@@ -364,7 +364,7 @@ const ServerManagement: React.FC = () => {
             />
             <TextField
               label="Domain"
-              placeholder="e.g. xray-th1.route-node.com"
+              placeholder="e.g. pkoneproxy-xray-sg1.x1288.site"
               fullWidth
               margin="normal"
               value={formDomain}

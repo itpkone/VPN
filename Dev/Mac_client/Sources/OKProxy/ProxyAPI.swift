@@ -7,7 +7,7 @@ struct ProxyError: LocalizedError {
 }
 
 struct ProxyAPI {
-    static let baseURL = URL(string: "https://ok-proxy-v2-n.route-node.com")!
+    static let baseURL = URL(string: "https://pkoneproxy-api.x1288.site")!
     struct OTPChallenge: LocalizedError {
         let message: String
         let enroll: Bool

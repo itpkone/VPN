@@ -1,5 +1,5 @@
 import { UserScreen } from "../models/userScreen.model";
-import { deleteFromR2 } from "./uploadToR2";
+import { deleteScreenshot } from "./screenshotStorage";
 
 export function getBangkokNow(): Date {
     const now = new Date();
@@ -38,7 +38,7 @@ export const cleanScreenshot = async () => {
         const before = getDaysAgo(45);
         const batchSize = 200;
         let totalDocs = 0;
-        let totalR2DeleteTried = 0;
+        let totalObjectDeletesTried = 0;
         let totalDbDeleted = 0;
         let idsToDelete: string[] = [];
 
@@ -54,15 +54,18 @@ export const cleanScreenshot = async () => {
         for await (const screen of cursor) {
             totalDocs += 1;
 
+            let deletedAll = true;
             for (const key of screen.keys) {
-                totalR2DeleteTried += 1;
+                totalObjectDeletesTried += 1;
                 try {
-                    await deleteFromR2(key);
+                    await deleteScreenshot(key);
                 } catch (err) {
-                    console.error('[CLEAN] R2 delete failed:', key, err);
+                    deletedAll = false;
+                    console.error('[CLEAN] Screenshot delete failed:', key, err);
                 }
             }
 
+            if (!deletedAll) continue;
             idsToDelete.push(screen._id.toString());
             if (idsToDelete.length >= batchSize) {
                 const result = await UserScreen.deleteMany({
@@ -86,7 +89,7 @@ export const cleanScreenshot = async () => {
         }
 
         console.log('[CLEAN] found:', totalDocs);
-        console.log('[CLEAN] R2 delete attempted:', totalR2DeleteTried);
+        console.log('[CLEAN] Object deletes attempted:', totalObjectDeletesTried);
         console.log('[CLEAN] deleted documents:', totalDbDeleted);
     } catch (error) {
         console.error('[CLEAN] fatal error', error);

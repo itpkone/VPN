@@ -9,9 +9,9 @@
     <AssemblyName>OK-proxy</AssemblyName>
     <AssemblyTitle>OKProxy - Split-Tunnel Proxy Client</AssemblyTitle>
     <Description>OKProxy Client with Split Tunneling</Description>
-    <Version>1.5.1</Version>
-    <FileVersion>1.5.1.0</FileVersion>
-    <AssemblyVersion>1.5.1.0</AssemblyVersion>
+    <Version>1.5.2</Version>
+    <FileVersion>1.5.2.0</FileVersion>
+    <AssemblyVersion>1.5.2.0</AssemblyVersion>
     <ApplicationIcon>Assets\icon.ico</ApplicationIcon>
 	<ApplicationManifest>app.manifest</ApplicationManifest>
     <PublishReadyToRun>true</PublishReadyToRun>

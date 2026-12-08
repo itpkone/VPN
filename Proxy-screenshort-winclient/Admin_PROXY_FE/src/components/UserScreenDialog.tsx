@@ -146,7 +146,7 @@ export default function UserScreensDialog({ open, onClose, username }: Props) {
       .then(response => {
         if (!isCurrent()) return;
         setResult({ key: requestKey, data: response });
-        // R2 is public: the browser loads images directly, without Admin API credentials.
+        // The browser loads signed OSS URLs and legacy image URLs directly.
         const paths = response.data.flatMap(item => item.files.flatMap(file => [file.thumbnail, file.file]));
         setImageState({ key: requestKey, images: Object.fromEntries(paths.map(path => [path, { url: path }])) });
       })

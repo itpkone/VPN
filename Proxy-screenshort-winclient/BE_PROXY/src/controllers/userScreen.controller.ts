@@ -1,6 +1,6 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { UserScreen } from "../models/userScreen.model";
-import { uploadToR2 } from "../utils/uploadToR2";
+import { deleteScreenshot, screenshotFiles, uploadScreenshot } from "../utils/screenshotStorage";
 import { toBangkokDate } from "../utils/time";
 import { UserRepository } from "../repositories/user.repository";
 import { docWithinScope, accountScopeFilter } from "../utils/scope";
@@ -8,12 +8,10 @@ import { UserModel } from "../models/user.model";
 import { canSeeRole } from "../utils/rank";
 import { protectedGroupKind } from "../utils/groupMembership";
 
-function screenMetadata(screen: any) {
+async function screenMetadata(screen: any) {
   return {
     _id: screen._id, username: screen.username, createdAt: screen.createdAt,
-    files: screen.files.map((file: { file: string; thumbnail?: string }) => ({
-      file: file.file, thumbnail: file.thumbnail || file.file,
-    })),
+    files: await screenshotFiles(screen.files, url => url),
   };
 }
 
@@ -30,7 +28,7 @@ export const getScreens = async (request: FastifyRequest, reply: FastifyReply) =
     filter.username = { $in: scoped.map((u) => u.username) };
   }
   const screens = await UserScreen.find(filter).select('_id username createdAt files');
-  return reply.send(screens.map(screenMetadata));
+  return reply.header("Cache-Control", "private, no-store").send(await Promise.all(screens.map(screenMetadata)));
 };
 
 export const getScreenByUsername = async (
@@ -105,8 +103,8 @@ export const getScreenByUsername = async (
       });
     }
 
-    return reply.send({
-      data: screens.map(screenMetadata),
+    return reply.header("Cache-Control", "private, no-store").send({
+      data: await Promise.all(screens.map(screenMetadata)),
       pagination: {
         page: pageNum,
         limit: limitNum,
@@ -126,6 +124,8 @@ export const uploadScreens = async (
   request: FastifyRequest,
   reply: FastifyReply
 ) => {
+  const keys: string[] = [];
+  let stored = false;
   try {
     const { username } = request.params as { username: string };
 
@@ -166,15 +166,13 @@ export const uploadScreens = async (
 
     const parts = request.files();
     const files: any[] = [];
-    const keys: string[] = [];
 
     for await (const part of parts) {
       if (!part.mimetype || !part.mimetype.startsWith('image/')) continue;
 
-      const { file, key } = await uploadToR2(part, username);
+      const { file, key } = await uploadScreenshot(part, username);
 
-      // thumbnail = same URL as file. Keeps the FE shape stable after we
-      // stopped generating real thumbnails to cut R2 Class-A ops in half.
+      // Reuse the original as the thumbnail.
       files.push({ file, thumbnail: file });
       keys.push(key);
     }
@@ -185,6 +183,7 @@ export const uploadScreens = async (
 
     const screen = new UserScreen({ username, ...(ownerId ? { userId: ownerId } : {}), files, keys });
     await screen.save();
+    stored = true;
 
     return reply.send({
       message: 'User Screen Uploaded',
@@ -192,6 +191,12 @@ export const uploadScreens = async (
       files,
     });
   } catch (error) {
+    if (!stored) {
+      const cleanup = await Promise.allSettled(keys.map(deleteScreenshot));
+      for (const result of cleanup) {
+        if (result.status === "rejected") request.log.error(result.reason, "Partial screenshot cleanup failed");
+      }
+    }
     request.log.error(error);
     return reply.status(500).send({ message: 'Upload user screen failed' });
   }

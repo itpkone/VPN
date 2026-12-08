@@ -397,6 +397,12 @@ namespace MyProxyApp.Gui
             await _engineLock.WaitAsync();
             try
             {
+                if (!await Services.UpdateService.CanConnectAsync(this))
+                {
+                    SetStatus("Update required. Install the latest version to connect.", Colors.Orange);
+                    return;
+                }
+
                 // Disable input during connect
                 TxtUsername.IsEnabled = false;
                 SetStatus(_lang["Connecting"], Colors.Yellow);

@@ -31,7 +31,7 @@ export function rateLimit(opts: RateLimitOptions) {
     return async (req: FastifyRequest, reply: FastifyReply) => {
         const ip = req.ip || 'unknown';
         const username = opts.perUser
-            ? String((req.query as { username?: string } | undefined)?.username ?? '').trim().toLowerCase()
+            ? String((req.body as { username?: string } | undefined)?.username ?? (req.query as { username?: string } | undefined)?.username ?? '').trim().toLowerCase()
             : '';
         const key = username ? ip + '|' + username : ip;
         const now = Date.now();

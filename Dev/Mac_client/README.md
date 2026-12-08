@@ -39,3 +39,16 @@ Upload and download speeds show bytes handled by the local proxy. The
 language menu offers English, Thai, and Chinese.
 
 A system-wide VPN and automatic per-app routing are outside this build.
+
+## Required releases via OSS
+
+Set `OKProxyUpdateManifestURL` in `Info.plist` to the HTTPS URL for `macos/latest.json`. Set `OKProxyUpdatePublicKey` to the Base64-encoded PKCS#1 RSA public key in DER format.
+
+```sh
+openssl rsa -in /secure/update-private.pem -RSAPublicKey_out -outform DER | openssl base64 -A
+node ../Win_client/releases/sign-update.mjs 0.1.1 OKProxy-0.1.1-macOS-arm64.dmg /secure/update-private.pem latest.json 0.1.1
+```
+
+Use the same version in the bundle and signed manifest. Publish the finalized DMG first, then upload the manifest to the same folder with `Cache-Control: no-cache`. Keep the signing key out of OSS and the app. The first build with this configuration needs manual installation.
+
+When a verified release requires an upgrade, the client blocks new connections and offers to download and open the verified DMG. Quit the running app and replace it from the DMG before reconnecting. The app keeps enforcing the largest verified minimum version seen during its current run if the feed later becomes unavailable.
