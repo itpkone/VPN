@@ -1,4 +1,4 @@
-import WindowsRelease from "../components/WindowsRelease";
+import ClientRelease from "../components/ClientRelease";
 import React, { useEffect, useState } from "react";
 import {
   Alert, Box, Button, TextField, Paper, Table, TableBody, TableCell, TableContainer,
@@ -138,7 +138,8 @@ const SettingManagement: React.FC = () => {
           )}
         </Box>
 
-        <WindowsRelease />
+        <ClientRelease platform="windows" />
+        <ClientRelease platform="mac" />
         <Paper sx={{ p: 2, mb: 2 }}>
           <Typography variant="h6">VPN rate limit</Typography>
           <Typography variant="body2" color="text.secondary" mb={2}>

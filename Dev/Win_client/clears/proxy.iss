@@ -1,11 +1,11 @@
 #define MyAppId "OKProxyApp"
-#define MyAppName "OKProxy"
-#define MyAppVersion "1.0"
-#define MyAppExeName "OK-proxy.exe"
+#define MyAppName "PKONE Proxy"
+#define MyAppVersion "1.1"
+#define MyAppExeName "PKONE Proxy.exe"
 #ifndef PublishSource
   #define PublishSource "..\publish"
 #endif
-#define MyAppDirName "OKProxy"
+#define MyAppDirName "PKONE Proxy"
 #define CleanupBatName "clear_proxy.bat"
 #define InstallLogFileName "install_process.log"
 
@@ -17,7 +17,7 @@ AppVersion={#MyAppVersion}
 DefaultDirName={autopf}\{#MyAppDirName}
 DefaultGroupName={#MyAppName}
 OutputDir=..\releases
-OutputBaseFilename=OKProxy_Setup_v{#MyAppVersion}_win-x64
+OutputBaseFilename=PKONE_Proxy_Setup_v{#MyAppVersion}_win-x64
 Compression=lzma
 SolidCompression=yes
 ArchitecturesInstallIn64BitMode=x64
@@ -25,7 +25,7 @@ WizardStyle=modern
 PrivilegesRequired=admin
 UninstallDisplayIcon={app}\{#MyAppExeName}
 CloseApplications=yes
-CloseApplicationsFilter=OK-Proxy.exe,OKProxy.exe,MyProxyApp.Gui.exe,xray.exe,3proxy.exe,agentservice.exe,gost.exe,nssm.exe,v2ray.exe,v2rayN.exe,clash.exe,sing-box.exe
+CloseApplicationsFilter=PKONE Proxy.exe,OK-Proxy.exe,OKProxy.exe,MyProxyApp.Gui.exe,xray.exe,3proxy.exe,agentservice.exe,gost.exe,nssm.exe,v2ray.exe,v2rayN.exe,clash.exe,sing-box.exe
 RestartApplications=no
 UsePreviousAppDir=yes
 UsePreviousGroup=yes

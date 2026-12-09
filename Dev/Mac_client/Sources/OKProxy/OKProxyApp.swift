@@ -230,7 +230,7 @@ struct OKProxyApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
 
     var body: some Scene {
-        Window("OKProxy", id: "connection") {
+        Window("PKONE Proxy", id: "connection") {
             ConnectionView(session: delegate.session)
         }
         .windowResizability(.contentSize)

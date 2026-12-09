@@ -1237,6 +1237,7 @@ namespace MyProxyApp.Gui
             try { ImgLangFlag.Source = new BitmapImage(new Uri(flagUrl)); } catch { }
 
             TxtAppName.Text = Services.AppConfig.AppName;
+            Title = $"{Services.AppConfig.AppName} {Services.AppConfig.AppVersion}";
             TxtAppVersion.Text = Services.AppConfig.AppVersion;
             TxtAppFooter.Text = $"{Services.AppConfig.AppName} {Services.AppConfig.AppVersion}";
             LblUsername.Text = _lang["Username"];

@@ -168,7 +168,7 @@ namespace MyProxyApp.Gui.Services
                 using var id = System.Security.Principal.WindowsIdentity.GetCurrent();
                 var principal = new System.Security.Principal.WindowsPrincipal(id);
                 if (!principal.IsInRole(System.Security.Principal.WindowsBuiltInRole.Administrator))
-                    reasons.Add("NOT RUNNING AS ADMINISTRATOR — right-click OK-proxy.exe → Run as administrator");
+                    reasons.Add("NOT RUNNING AS ADMINISTRATOR — right-click PKONE Proxy.exe → Run as administrator");
             }
             catch { }
 

@@ -113,7 +113,7 @@ struct ProxyAPI {
             throw CancellationError()
         } catch {
             try Task.checkCancellation()
-            throw ProxyError("Could not reach the OKProxy API.")
+            throw ProxyError("Could not reach the PKONE Proxy API.")
         }
         guard let http = response as? HTTPURLResponse else { throw ProxyError("The API returned an invalid response.") }
         guard (200..<300).contains(http.statusCode) else {

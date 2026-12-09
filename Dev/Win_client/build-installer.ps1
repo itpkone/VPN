@@ -16,13 +16,13 @@ if (-not (Test-Path -LiteralPath $CompilerPath -PathType Leaf)) {
     throw 'Inno Setup compiler (ISCC.exe) is required. Install Inno Setup 6 or pass -CompilerPath.'
 }
 
-$stage = Join-Path ([IO.Path]::GetTempPath()) ('OKProxy-publish-' + [guid]::NewGuid())
+$stage = Join-Path ([IO.Path]::GetTempPath()) ('PKONE Proxy-publish-' + [guid]::NewGuid())
 try {
     $project = Join-Path $PSScriptRoot 'MyProxyApp.Gui\MyProxyApp.Gui.csproj'
     & dotnet publish $project -c Release -r win-x64 --self-contained true -o $stage
     if ($LASTEXITCODE -ne 0) { throw 'Windows publish failed.' }
 
-    foreach ($file in @('OK-proxy.exe', 'appsettings.json', 'core\sing-box.exe', 'core\wintun.dll')) {
+    foreach ($file in @('PKONE Proxy.exe', 'appsettings.json', 'core\sing-box.exe', 'core\wintun.dll')) {
         if (-not (Test-Path -LiteralPath (Join-Path $stage $file) -PathType Leaf)) {
             throw "Published app is missing $file."
         }
@@ -39,7 +39,7 @@ try {
     & $CompilerPath "/DPublishSource=$stage" "/O$output" $scriptPath
     if ($LASTEXITCODE -ne 0) { throw 'Installer compilation failed.' }
 
-    $installer = Join-Path $output "OKProxy_Setup_v${version}_win-x64.exe"
+    $installer = Join-Path $output "PKONE_Proxy_Setup_v${version}_win-x64.exe"
     Get-FileHash -Algorithm SHA256 -LiteralPath $installer
 } finally {
     if (Test-Path -LiteralPath $stage) {

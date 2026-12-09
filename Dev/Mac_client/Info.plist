@@ -7,19 +7,19 @@
     <key>CFBundleIconFile</key>
     <string>OKProxy.icns</string>
     <key>CFBundleName</key>
-    <string>OKProxy</string>
+    <string>PKONE Proxy</string>
     <key>CFBundleExecutable</key>
     <string>OKProxy</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
-    <string>1.0</string>
+    <string>1.1</string>
     <key>CFBundleVersion</key>
-    <string>1</string>
+    <string>2</string>
     <key>OKProxyUpdateManifestURL</key>
-    <string></string>
+    <string>https://pkoneproxy-api.x1288.site/setting/mac/manifest.json</string>
     <key>OKProxyUpdatePublicKey</key>
-    <string></string>
+    <string>MIIBigKCAYEAvsTLAMpDgggW1lfb/BQFPfx14Ma4xW9BSrwpFp003F3cTuMeZUp1CU+UGv199xEYHVA/9uZBGLn6kf6eqmbiRbXbmZ68AUufEO+vwcmJwua8wosCPFkG1mSmq2mkc2bnXTFZgH4XUeQj6ifq4Qn1K1IyNhs8FROAongZctoxgrg0YIyYjcdUAJpEyicyyYr4Wm5oxNzS0SvUOG52HtA+ndL1jsth0YExT94K7O2Qaj3VH30D81WLRtFAbIJ4KS8rRFBgA02x2ZyeUdj9ME1UOxVRmtgasU2O2akRelHAWsj9yAHptqOeW+oKMeJKzRjx2gxEaZqCCKpJHif1QfkbiiQ3adz4UwMS7dWhDnTaKEpG31yYl0MCUeA6+RRfqjcSyf48F7uVXn2w5awjFQedpVK3phs/fuVdVTnepGoNB2offX8XTmqC+TFBjUJz4qyfynysQI2FSo98tEewzX/MyzGJjTs8LVGYYb20Z6/s5ZdcTl4mKIyRJ1Jjxz5KCxepAgMBAAE=</string>
     <key>LSMinimumSystemVersion</key>
     <string>13.0</string>
     <key>NSHighResolutionCapable</key>

@@ -19,7 +19,7 @@ struct ConnectionView: View {
             power
             transferRow
             proxySettings
-            Text("OKProxy v\(version)")
+            Text("PKONE Proxy v\(version)")
                 .font(.caption2)
                 .foregroundStyle(.secondary)
         }
@@ -47,10 +47,10 @@ struct ConnectionView: View {
                             .padding(12)
                             .background(.white)
                             .frame(maxWidth: .infinity)
-                            .accessibilityLabel("OKProxy authenticator setup QR code")
+                            .accessibilityLabel("PKONE Proxy authenticator setup QR code")
                     }
                 } else {
-                    Text(t("Open your authenticator app and find the six-digit code for your OKProxy account."))
+                    Text(t("Open your authenticator app and find the six-digit code for your PKONE Proxy account."))
                         .foregroundStyle(.secondary)
                 }
                 Text(t(session.status)).font(.callout)
@@ -98,7 +98,7 @@ struct ConnectionView: View {
 
     private var header: some View {
         HStack(alignment: .firstTextBaseline, spacing: 7) {
-            Text("OKProxy")
+            Text("PKONE Proxy")
                 .font(.system(size: 25, weight: .bold))
                 .foregroundStyle(amber)
             Text("v\(version)")

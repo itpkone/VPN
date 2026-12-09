@@ -16,6 +16,7 @@ enum ClientUpdate {
         let Installer: String
         let Sha256: String
         let Size: Int
+        let Notes: String?
     }
 
     private static var minimumSeen: [Int]?
@@ -60,25 +61,38 @@ enum ClientUpdate {
                 if minimumSeen?.lexicographicallyPrecedes(minimum) ?? true { minimumSeen = minimum }
             }
 
-            if let minimum = minimumSeen, current.lexicographicallyPrecedes(minimum) {
-                try await offerRequiredUpdate(release, relativeTo: url)
+            try Task.checkCancellation()
+            if current.lexicographicallyPrecedes(latest) {
+                let required = minimumSeen.map { current.lexicographicallyPrecedes($0) } ?? false
+                do {
+                    try await offerUpdate(release, relativeTo: url, required: required)
+                } catch {
+                    try Task.checkCancellation()
+                    let failure = NSAlert()
+                    failure.messageText = "Could not open the update"
+                    failure.informativeText = error.localizedDescription
+                    failure.runModal()
+                }
             }
         } catch {
             try Task.checkCancellation()
         }
 
         if let minimum = minimumSeen, current.lexicographicallyPrecedes(minimum) {
-            throw ProxyError("Update required. Install the latest OKProxy to connect.")
+            throw ProxyError("Update required. Install the latest PKONE Proxy to connect.")
         }
     }
 
-    private static func offerRequiredUpdate(_ release: Release, relativeTo url: URL) async throws {
+    private static func offerUpdate(_ release: Release, relativeTo url: URL, required: Bool) async throws {
         guard release.Installer.range(of: #"\A[A-Za-z0-9][A-Za-z0-9._-]*\.dmg\z"#, options: .regularExpression) != nil,
               release.Size > 0, release.Size <= 256 * 1024 * 1024,
               let downloadURL = URL(string: release.Installer, relativeTo: url)?.absoluteURL else { return }
         let alert = NSAlert()
-        alert.messageText = "OKProxy update required"
-        alert.informativeText = "Install OKProxy \(release.Version) before connecting."
+        alert.messageText = required ? "PKONE Proxy update required" : "PKONE Proxy update available"
+        let version = release.Version.hasSuffix(".0") ? String(release.Version.dropLast(2)) : release.Version
+        let prompt = required ? "Install v\(version) before connecting." : "Download v\(version)?"
+        alert.informativeText = [prompt, release.Notes, "Open the disk image, quit PKONE Proxy and drag the new app to Applications."]
+            .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: "\n\n")
         alert.addButton(withTitle: "Download")
         alert.addButton(withTitle: "Later")
         guard alert.runModal() == .alertFirstButtonReturn else { return }
@@ -98,7 +112,9 @@ enum ClientUpdate {
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false)
         let destination = directory.appendingPathComponent(release.Installer)
         try FileManager.default.moveItem(at: temporaryFile, to: destination)
-        NSWorkspace.shared.open(destination)
+        guard NSWorkspace.shared.open(destination) else {
+            throw ProxyError("Open the installer from the Mac download link.")
+        }
     }
 
     private static func parseVersion(_ value: String) -> [Int]? {

@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 export CLANG_MODULE_CACHE_PATH="$PWD/.build/module-cache"
 swift build --configuration release --disable-sandbox
 bin="$(swift build --configuration release --show-bin-path --disable-sandbox)"
-app="$PWD/dist/OKProxy.app"
+app="$PWD/dist/PKONE Proxy.app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 install -m 755 "$bin/OKProxy" "$app/Contents/MacOS/OKProxy"
 cp Info.plist "$app/Contents/Info.plist"

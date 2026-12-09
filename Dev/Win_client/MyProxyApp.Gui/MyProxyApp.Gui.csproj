@@ -6,12 +6,12 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
-    <AssemblyName>OK-proxy</AssemblyName>
-    <AssemblyTitle>OKProxy - Split-Tunnel Proxy Client</AssemblyTitle>
-    <Description>OKProxy Client with Split Tunneling</Description>
-    <Version>1.0</Version>
-    <FileVersion>1.0.0.0</FileVersion>
-    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <AssemblyName>PKONE Proxy</AssemblyName>
+    <AssemblyTitle>PKONE Proxy - Split-Tunnel Proxy Client</AssemblyTitle>
+    <Description>PKONE Proxy Client with Split Tunneling</Description>
+    <Version>1.1</Version>
+    <FileVersion>1.1.0.0</FileVersion>
+    <AssemblyVersion>1.1.0.0</AssemblyVersion>
     <ApplicationIcon>Assets\icon.ico</ApplicationIcon>
 	<ApplicationManifest>app.manifest</ApplicationManifest>
     <PublishReadyToRun>true</PublishReadyToRun>
@@ -31,7 +31,7 @@
 
   <!-- sing-box engine files live in ..\core (gitignored: large binaries).
        On a fresh clone the folder is empty, so the build fetches the pinned official releases itself,
-       then copies core\* next to OK-proxy.exe for build AND publish. No manual copying needed. -->
+       then copies core\* next to PKONE Proxy.exe for build AND publish. No manual copying needed. -->
   <PropertyGroup>
     <SingBoxVersion>1.13.12</SingBoxVersion>
     <WintunVersion>0.14.1</WintunVersion>
@@ -66,7 +66,7 @@
     <Copy Condition="!Exists('$(CoreDir)\wintun.dll')" SourceFiles="$(CoreDownloadDir)\wintun\bin\amd64\wintun.dll" DestinationFolder="$(CoreDir)" />
     <Copy Condition="!Exists('$(CoreDir)\LICENSE-wintun.txt') And Exists('$(CoreDownloadDir)\wintun\LICENSE.txt')" SourceFiles="$(CoreDownloadDir)\wintun\LICENSE.txt" DestinationFiles="$(CoreDir)\LICENSE-wintun.txt" />
 
-    <Error Condition="!Exists('$(CoreDir)\sing-box.exe')" Text="[core] sing-box.exe still missing in $(CoreDir) (download failed?). Copy core\ from an existing install (C:\Program Files\OKProxy\core)." />
+    <Error Condition="!Exists('$(CoreDir)\sing-box.exe')" Text="[core] sing-box.exe still missing in $(CoreDir) (download failed?). Copy core\ from an existing install (C:\Program Files\PKONE Proxy\core)." />
 
     <!-- collected here (not statically) so files fetched above are included in this same build -->
     <ItemGroup>

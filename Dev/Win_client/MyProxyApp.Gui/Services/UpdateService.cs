@@ -65,13 +65,13 @@ internal static class UpdateService
 
             var display = version.Build == 0 ? version.ToString(2) : version.ToString();
             var prompt = CanConnect()
-                ? $"OKProxy {display} is available. Download and install it now?"
-                : $"OKProxy {display} is required to connect. Download and install it now?";
+                ? $"PKONE Proxy {display} is available. Download and install it now?"
+                : $"PKONE Proxy {display} is required to connect. Download and install it now?";
             if (!string.IsNullOrWhiteSpace(release.Notes)) prompt += "\n\n" + release.Notes;
             if (!owner.IsLoaded || MessageBox.Show(owner, prompt,
-                "OKProxy update", MessageBoxButton.YesNo, MessageBoxImage.Information) != MessageBoxResult.Yes) return CanConnect();
+                "PKONE Proxy update", MessageBoxButton.YesNo, MessageBoxImage.Information) != MessageBoxResult.Yes) return CanConnect();
 
-            var directory = Directory.CreateTempSubdirectory("OKProxy-update-");
+            var directory = Directory.CreateTempSubdirectory("PKONE Proxy-update-");
             var path = Path.Combine(directory.FullName, release.Installer);
             var started = false;
             try
@@ -99,8 +99,8 @@ internal static class UpdateService
             catch (Exception)
             {
                 if (owner.IsLoaded)
-                    MessageBox.Show(owner, "The update could not be installed. OKProxy will keep running.",
-                        "OKProxy update", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show(owner, "The update could not be installed. PKONE Proxy will keep running.",
+                        "PKONE Proxy update", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
             finally
             {

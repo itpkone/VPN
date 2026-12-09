@@ -13,8 +13,8 @@ namespace MyProxyApp.Gui.Services
     public static class AppConfig
     {
         public static string BeProxyUrl { get; private set; } = "https://pkoneproxy-api.x1288.site";
-        public static string AppName { get; private set; } = "OKProxy";
-        public static string AppVersion { get; private set; } = "v1.0";
+        public static string AppName { get; private set; } = "PKONE Proxy";
+        public static string AppVersion { get; private set; } = "v1.1";
 
         // Stable per-machine fingerprint (SHA256 of Windows MachineGuid). Sent to BE
         // as deviceId so an account can be bound to one device (anti-share). Empty

@@ -10,13 +10,9 @@ const Release = model('WindowsRelease', new Schema({
     _id: String, version: String, minimum: String, notes: String, installer: String,
     payload: String, signature: String, revision: Number,
 }));
-const channel = 'win-x64';
 const limit = 95 * 1024 * 1024;
 
-const directory = process.env.WINDOWS_RELEASE_DIR || '/root/PKONE/Release/windows';
-const installerName = /^OKProxy_[a-f0-9-]{36}\.exe$/;
-
-async function storeInstaller(installer: string, bytes: Buffer) {
+async function storeInstaller(directory: string, installer: string, bytes: Buffer) {
     await mkdir(directory, { recursive: true, mode: 0o700 });
     const path = join(directory, installer);
     const temp = path + '.part';
@@ -35,7 +31,22 @@ function versionNumber(version: string) {
     return major * 10000 + minor;
 }
 
-export default async function windowsUpdates(app: FastifyInstance) {
+function isInstaller(bytes: Buffer, mac: boolean) {
+    if (mac) return bytes.length >= 512 && bytes.subarray(-512, -508).toString() === 'koly';
+    return bytes.length >= 64 && bytes.readUInt16LE(0) === 0x5a4d &&
+        bytes.subarray(bytes.readUInt32LE(60), bytes.readUInt32LE(60) + 4).toString() === 'PE\0\0';
+}
+
+export default async function clientUpdates(app: FastifyInstance, options: { platform: 'mac' | 'windows' }) {
+    const mac = options.platform === 'mac';
+    const channel = mac ? 'mac-arm64' : 'win-x64';
+    const directory = mac ? process.env.MAC_RELEASE_DIR || '/root/PKONE/Release/mac'
+        : process.env.WINDOWS_RELEASE_DIR || '/root/PKONE/Release/windows';
+    const keyPath = mac ? process.env.MAC_UPDATE_KEY_PATH || '/etc/pkone/mac-update.pem'
+        : process.env.WINDOWS_UPDATE_KEY_PATH || '/etc/pkone/windows-update.pem';
+    const installerName = mac ? /^PKONE_Proxy_[a-f0-9-]{36}\.dmg$/ : /^(?:OKProxy|PKONE_Proxy)_[a-f0-9-]{36}\.exe$/;
+    const filename = (version: string) => mac ? `PKONE_Proxy_v${version}_macOS-arm64.dmg`
+        : `PKONE_Proxy_Setup_v${version}_win-x64.exe`;
     const devOnly = [authMiddleware, requireRole('dev')];
     app.get('/manifest.json', async (_, reply) => {
         reply.header('Cache-Control', 'no-store');
@@ -55,7 +66,7 @@ export default async function windowsUpdates(app: FastifyInstance) {
         if (!current?.installer || !installerName.test(current.installer) ||
             !current.version || !versionNumber(current.version)) return reply.code(404).send();
         reply.header('Cache-Control', 'no-store');
-        reply.header('Content-Disposition', `attachment; filename="OKProxy_Setup_v${current.version}_win-x64.exe"`);
+        reply.header('Content-Disposition', `attachment; filename="${filename(current.version)}"`);
         return reply.type('application/octet-stream').send(createReadStream(join(directory, current.installer)));
     });
 
@@ -66,7 +77,7 @@ export default async function windowsUpdates(app: FastifyInstance) {
 
     app.post('/publish', { preHandler: devOnly, bodyLimit: limit + 65536 }, async (req, reply) => {
         const form = await req.file({ limits: { fileSize: limit, files: 1, fields: 4 } });
-        if (!form) return reply.error('Choose a Windows installer.');
+        if (!form) return reply.error('Choose an installer.');
         const bytes = await form.toBuffer();
         const field = (name: string) => {
             const part = form.fields[name];
@@ -83,19 +94,17 @@ export default async function windowsUpdates(app: FastifyInstance) {
                 versionNumber(minimum) < versionNumber(previous.minimum!)))) {
             return reply.error('Use a newer version and a valid minimum version.');
         }
-        if (form.filename !== 'OKProxy_Setup_v' + version + '_win-x64.exe' ||
-            bytes.length < 64 || bytes.readUInt16LE(0) !== 0x5a4d ||
-            bytes.subarray(bytes.readUInt32LE(60), bytes.readUInt32LE(60) + 4).toString() !== 'PE\0\0') {
-            return reply.error('Choose the matching OKProxy Windows setup EXE.');
+        if (form.filename !== filename(version) || !isInstaller(bytes, mac)) {
+            return reply.error('Choose a valid ' + filename(version));
         }
-        const installer = 'OKProxy_' + randomUUID() + '.exe';
+        const installer = 'PKONE_Proxy_' + randomUUID() + (mac ? '.dmg' : '.exe');
         const payload = Buffer.from(JSON.stringify({
             Version: version + '.0', MinimumVersion: minimum + '.0', Installer: installer,
             Size: bytes.length, Sha256: createHash('sha256').update(bytes).digest('hex'), Notes: notes,
         }));
-        const key = await readFile(process.env.WINDOWS_UPDATE_KEY_PATH || '/etc/pkone/windows-update.pem');
+        const key = await readFile(keyPath);
         const signature = sign('RSA-SHA256', payload, key).toString('base64');
-        await storeInstaller(installer, bytes);
+        await storeInstaller(directory, installer, bytes);
         const record = { version, minimum, notes, installer, payload: payload.toString('base64'), signature };
         try {
             const saved = await Release.updateOne({ _id: channel, revision },

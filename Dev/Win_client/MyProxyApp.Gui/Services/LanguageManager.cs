@@ -58,7 +58,7 @@ namespace MyProxyApp.Gui.Services
         {
             return new Dictionary<string, string>
             {
-                { "AppName", "OKProxy" },
+                { "AppName", "PKONE Proxy" },
                 { "Username", "Username" },
                 { "PleaseWait", "Please wait..." },
 
@@ -123,7 +123,7 @@ namespace MyProxyApp.Gui.Services
         {
             return new Dictionary<string, string>
             {
-                { "AppName", "OKProxy" },
+                { "AppName", "PKONE Proxy" },
                 { "Username", "Nama pengguna" },
                 { "PleaseWait", "Mohon tunggu..." },
                 { "Connected", "Terhubung" },
@@ -182,7 +182,7 @@ namespace MyProxyApp.Gui.Services
         {
             return new Dictionary<string, string>
             {
-                { "AppName", "OKProxy" },
+                { "AppName", "PKONE Proxy" },
                 { "Username", "ชื่อผู้ใช้" },
                 { "PleaseWait", "กรุณารอสักครู่..." },
 
@@ -247,7 +247,7 @@ namespace MyProxyApp.Gui.Services
         {
             return new Dictionary<string, string>
             {
-                { "AppName", "OKProxy" },
+                { "AppName", "PKONE Proxy" },
                 { "Username", "用户名" },
                 { "PleaseWait", "请稍候..." },
 

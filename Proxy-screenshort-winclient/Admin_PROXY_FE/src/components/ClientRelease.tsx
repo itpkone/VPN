@@ -3,9 +3,12 @@ import { Alert, Box, Button, Checkbox, FormControlLabel, Paper, TextField, Typog
 import api from "../api/axios";
 
 type Release = { version: string; minimum: string; notes: string; revision: number };
-const endpoint = "/setting/windows";
 
-export default function WindowsRelease() {
+
+export default function ClientRelease({ platform }: { platform: "windows" | "mac" }) {
+  const mac = platform === "mac";
+  const label = mac ? "Mac" : "Windows";
+  const endpoint = "/setting/" + platform;
   const [current, setCurrent] = useState<Release | null>();
   const [version, setVersion] = useState("");
   const [minimum, setMinimum] = useState("1.0");
@@ -19,17 +22,16 @@ export default function WindowsRelease() {
     api.get(endpoint + "/current", { silentError: true }).then(({ data }) => {
       setCurrent(data.data);
       setMinimum(data.data?.minimum ?? "1.0");
-    }).catch(() => setMessage("Could not load Windows releases. Refresh to retry."));
-  }, []);
+    }).catch(() => setMessage("Could not load " + label + " releases. Refresh to retry."));
+  }, [endpoint, label]);
 
   async function publish() {
     if (!file || busy || current === undefined) return;
     if (file.size > 95 * 1024 * 1024) return setMessage("Installer must be 95 MiB or smaller.");
-    if (file.name !== "OKProxy_Setup_v" + version + "_win-x64.exe") {
-      return setMessage("Choose OKProxy_Setup_v" + version + "_win-x64.exe.");
-    }
+    const expected = mac ? `PKONE_Proxy_v${version}_macOS-arm64.dmg` : `PKONE_Proxy_Setup_v${version}_win-x64.exe`;
+    if (file.name !== expected) return setMessage("Choose " + expected);
     const floor = required ? version : minimum;
-    if (!confirm("Publish Windows " + version + "? Versions below " + floor + " will require an update to connect.")) return;
+    if (!confirm("Publish " + label + " " + version + "? Versions below " + floor + " will require an update to connect.")) return;
     const body = new FormData();
     body.append("version", version);
     body.append("minimum", floor);
@@ -56,7 +58,7 @@ export default function WindowsRelease() {
   }
 
   return <Paper sx={{ p: 2, mb: 2 }}>
-    <Typography variant="h6">Windows updates</Typography>
+    <Typography variant="h6">{label} updates</Typography>
     <Typography color="text.secondary" mb={2}>
       {current ? `Latest ${current.version} · Minimum ${current.minimum}` : current === null ? "No releases yet" : ""}
     </Typography>
@@ -67,9 +69,9 @@ export default function WindowsRelease() {
       <TextField label="Minimum version" disabled={required} value={required ? version : minimum} onChange={e => setMinimum(e.target.value.trim())} />
       <FormControlLabel label="Require latest version" control={<Checkbox checked={required} onChange={e => setRequired(e.target.checked)} />} />
       <TextField fullWidth multiline label="Release notes" value={notes} onChange={e => setNotes(e.target.value)} />
-      <input key={current?.revision} type="file" accept=".exe" aria-label="Windows installer" onChange={e => setFile(e.target.files?.[0])} />
+      <input key={current?.revision} type="file" accept={mac ? ".dmg" : ".exe"} aria-label={label + " installer"} onChange={e => setFile(e.target.files?.[0])} />
       <Button variant="contained" disabled={!version || !file || busy || current === undefined} onClick={publish}>
-        {busy ? "Publishing…" : "Publish Windows update"}
+        {busy ? "Publishing…" : "Publish " + label + " update"}
       </Button>
     </Box>
   </Paper>;

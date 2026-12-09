@@ -4,7 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
-        Title="OKProxy" Height="700" Width="360"
+        Title="PKONE Proxy" Height="700" Width="360"
         Icon="Assets/icon.png"
         WindowStartupLocation="CenterScreen"
         ResizeMode="CanResize"
@@ -64,7 +64,7 @@
                 <Grid Grid.Row="0" Margin="0,8,0,8">
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                         <TextBlock x:Name="TxtAppName"
-                                  Text="OKProxy"
+                                  Text="PKONE Proxy"
                                   FontSize="22"
                                   FontWeight="Bold"
                                   Foreground="{DynamicResource Brush.Accent}"/>
@@ -351,7 +351,7 @@
             <!-- Bottom: App Version -->
             <TextBlock x:Name="TxtAppFooter"
                       Grid.Row="2"
-                      Text="OKProxy v1.4"
+                      Text="PKONE Proxy v1.1"
                       FontSize="11"
                       Foreground="{DynamicResource Brush.Hint}"
                       HorizontalAlignment="Center"
