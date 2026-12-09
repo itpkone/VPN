@@ -7,7 +7,7 @@ final class ProxySession: ObservableObject {
     @Published var language = AppLanguage(rawValue: UserDefaults.standard.string(forKey: "appLanguage") ?? "") ?? .english {
         didSet { UserDefaults.standard.set(language.rawValue, forKey: "appLanguage") }
     }
-    @Published var username = "ITLUCA"
+    @Published var username = ""
     @Published var otp = ""
     @Published var needsOTP = false
     @Published private(set) var enrollmentURI: String?

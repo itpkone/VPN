@@ -28,7 +28,7 @@ enum ClientUpdate {
               let key = bundle.object(forInfoDictionaryKey: "OKProxyUpdatePublicKey") as? String,
               let keyData = Data(base64Encoded: key),
               let version = bundle.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String,
-              let current = parseVersion(version) else { return }
+              let current = parseVersion(version.split(separator: ".").count == 2 ? version + ".0" : version) else { return }
 
         do {
             var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData)

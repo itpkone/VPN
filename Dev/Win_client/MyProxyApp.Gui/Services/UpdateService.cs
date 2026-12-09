@@ -13,7 +13,7 @@ internal static class UpdateService
     private const long InstallerLimit = 512L * 1024 * 1024;
     private sealed record Settings(string ManifestUrl, string PublicKeyPem);
     private sealed record SignedRelease(string Payload, string Signature);
-    private sealed record Release(string Version, string Installer, string Sha256, long Size, string? MinimumVersion);
+    private sealed record Release(string Version, string Installer, string Sha256, long Size, string? MinimumVersion, string? Notes);
 
     private static Version? minimumSeen;
 
@@ -63,10 +63,12 @@ internal static class UpdateService
             var expectedHash = Convert.FromHexString(release.Sha256);
             if (expectedHash.Length != 32) throw new InvalidDataException("Invalid release checksum.");
 
-            if (!owner.IsLoaded || MessageBox.Show(owner,
-                CanConnect()
-                    ? $"OKProxy {version} is available. Download and install it now?"
-                    : $"OKProxy {version} is required to connect. Download and install it now?",
+            var display = version.Build == 0 ? version.ToString(2) : version.ToString();
+            var prompt = CanConnect()
+                ? $"OKProxy {display} is available. Download and install it now?"
+                : $"OKProxy {display} is required to connect. Download and install it now?";
+            if (!string.IsNullOrWhiteSpace(release.Notes)) prompt += "\n\n" + release.Notes;
+            if (!owner.IsLoaded || MessageBox.Show(owner, prompt,
                 "OKProxy update", MessageBoxButton.YesNo, MessageBoxImage.Information) != MessageBoxResult.Yes) return CanConnect();
 
             var directory = Directory.CreateTempSubdirectory("OKProxy-update-");

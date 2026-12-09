@@ -1,6 +1,6 @@
 #define MyAppId "OKProxyApp"
 #define MyAppName "OKProxy"
-#define MyAppVersion "1.5.2"
+#define MyAppVersion "1.0"
 #define MyAppExeName "OK-proxy.exe"
 #ifndef PublishSource
   #define PublishSource "..\publish"
@@ -10,6 +10,7 @@
 #define InstallLogFileName "install_process.log"
 
 [Setup]
+SetupIconFile=..\MyProxyApp.Gui\Assets\icon.ico
 AppId={#MyAppId}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}

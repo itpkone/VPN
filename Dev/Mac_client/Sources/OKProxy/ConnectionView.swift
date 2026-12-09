@@ -8,7 +8,7 @@ struct ConnectionView: View {
 
     private let amber = Color(red: 1, green: 0.66, blue: 0.18)
     private let card = Color(white: 0.15)
-    private let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.1.0"
+    private let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0"
 
     var body: some View {
         VStack(spacing: 12) {

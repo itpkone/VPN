@@ -1,12 +1,13 @@
 #define MyAppId "OKProxyApp"
 #define MyAppName "OKProxy"
-#define MyAppVersion "1.5.1"
+#define MyAppVersion "1.0"
 #define MyAppExeName "OK-proxy.exe"
 #define MyAppDirName "OKProxy"
 #define CleanupBatName "clear_proxy.bat"
 #define InstallLogFileName "install_process.log"
 
 [Setup]
+SetupIconFile=..\MyProxyApp.Gui\Assets\icon.ico
 AppId={#MyAppId}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}

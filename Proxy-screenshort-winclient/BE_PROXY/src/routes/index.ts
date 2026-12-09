@@ -1,3 +1,4 @@
+import windowsUpdates from "./windowsUpdates";
 import oaSyncRoutes from './oaSync.route';
 import oaDeleteRoutes from './oaDelete.route';
 import readinessRoutes from './readiness.route';
@@ -30,5 +31,6 @@ export default async function registerRoutes(app: FastifyInstance) {
     app.register(serversRoutes, { prefix: "/server" });
     app.register(groupRoutes, { prefix: '/groups' });
     app.register(userScreenRoutes, { prefix: '/user' });
+    app.register(windowsUpdates, { prefix: "/setting/windows" });
     app.register(settingRoutes, { prefix: '/setting' });
 }
