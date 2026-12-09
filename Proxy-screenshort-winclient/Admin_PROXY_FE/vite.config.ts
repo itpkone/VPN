@@ -6,6 +6,7 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react()],
+    build: { rollupOptions: { output: { entryFileNames: "assets/admin-[hash].js" } } },
     server: {
       proxy: {
         '^/api(?:/|$)': {

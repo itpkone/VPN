@@ -13,7 +13,7 @@ const Release = model('WindowsRelease', new Schema({
 const channel = 'win-x64';
 const limit = 95 * 1024 * 1024;
 
-const directory = process.env.WINDOWS_RELEASE_DIR || '/var/lib/pkone/windows';
+const directory = process.env.WINDOWS_RELEASE_DIR || '/root/PKONE/Release/windows';
 const installerName = /^OKProxy_[a-f0-9-]{36}\.exe$/;
 
 async function storeInstaller(installer: string, bytes: Buffer) {

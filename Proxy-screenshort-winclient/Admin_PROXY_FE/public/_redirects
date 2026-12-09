@@ -1,10 +1,11 @@
-# Cloudflare Pages SPA fallback.
-#
-# Without this, navigating directly to /user-manage, /servers, /groups, …
-# returns 404 → Cloudflare's HTML error page → the browser sees MIME=text/html
-# for what should be a JS module and refuses to load it ("Expected a
-# JavaScript-or-Wasm module script"). Real static assets (dist/assets/*.js,
-# *.css, favicon, etc.) still hit the filesystem first; this rule only
-# matches paths that nothing else handled, which is what SPA routing needs.
-
-/*    /index.html   200
+# Serve the SPA only for supported bookmarks. Missing bundles must return 404.
+/login         /index.html  200
+/user-manage   /index.html  200
+/admin-manage  /index.html  200
+/users         /index.html  200
+/groups        /index.html  200
+/servers       /index.html  200
+/servers/:id   /index.html  200
+/blocks        /index.html  200
+/settings      /index.html  200
+/websites      /index.html  200

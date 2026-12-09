@@ -1,3 +1,4 @@
+import { createReadStream } from 'node:fs';
 import windowsUpdates from "./windowsUpdates";
 import oaSyncRoutes from './oaSync.route';
 import oaDeleteRoutes from './oaDelete.route';
@@ -15,6 +16,13 @@ import settingRoutes from './setting.route';
 
 export default async function registerRoutes(app: FastifyInstance) {
     app.register(readinessRoutes);
+    app.get('/download/mac', async (_, reply) => {
+        reply.header('Cache-Control', 'no-store');
+        reply.header('Content-Disposition', 'attachment; filename="OKProxy-1.0-macOS-arm64.dmg"');
+        return reply.type('application/octet-stream').send(
+            createReadStream(process.env.MAC_RELEASE_FILE || '/root/PKONE/Release/mac/mac-1.0.dmg')
+        );
+    });
     app.get("/", async (_req, reply) => {
         return reply.send({
             status: "ok",
