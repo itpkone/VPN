@@ -27,7 +27,7 @@ export const getMonthsAgo = (months: number = 3) => {
     return d;
 };
 
-export const getDaysAgo = (days: number = 45) => {
+export const getDaysAgo = (days: number = 30) => {
     const d = new Date();
     d.setDate(d.getDate() - days);
     return d;
@@ -35,7 +35,7 @@ export const getDaysAgo = (days: number = 45) => {
 
 export const cleanScreenshot = async () => {
     try {
-        const before = getDaysAgo(45);
+        const before = getDaysAgo();
         const batchSize = 200;
         let totalDocs = 0;
         let totalObjectDeletesTried = 0;

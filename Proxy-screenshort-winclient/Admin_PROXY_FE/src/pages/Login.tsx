@@ -95,16 +95,16 @@ const Login: React.FC = () => {
       sx={{
         maxWidth: 440,
         mx: "auto",
-        mt: 16,
-        p: 4,
+        mt: { xs: 5, sm: "12vh" },
+        p: { xs: 2.5, sm: 4 },
         border: "1px solid rgba(245, 166, 35, 0.12)",
-        borderRadius: 4,
-        boxShadow: "0 8px 32px rgba(0, 0, 0, 0.5)",
-        backgroundColor: "#111118",
+        borderRadius: "20px",
+        boxShadow: "0 24px 70px rgba(0, 0, 0, 0.32)",
+        backgroundColor: "#141E2D",
       }}
     >
-      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 3, mb: 2 }}>
-        <Box component={"img"} src={logo} alt="PKONE" draggable={false} width={120} />
+      <Box sx={{ display: 'flex', alignItems: 'center', flexDirection: 'column', gap: 2, mb: 3 }}>
+        <Box component={"img"} src={logo} alt="PKONE" draggable={false} width={144} />
         <Typography variant="h4" sx={{ fontWeight: 'bold' }}>
           {t('login.title')}
         </Typography>
@@ -159,7 +159,7 @@ const Login: React.FC = () => {
               sx={{ width: 20, height: 'auto', borderRadius: 0.5 }}
             />
           }
-          sx={{ color: '#F5A623' }}
+          sx={{ color: '#FFB541' }}
         >
           {getCurrentLanguageLabel()}
         </Button>

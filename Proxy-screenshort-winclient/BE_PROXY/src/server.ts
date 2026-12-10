@@ -70,7 +70,11 @@ const start = async () => {
 
     // 🚀 ทำงานเมื่อเซิฟพร้อมแล้ว
     app.addHook('onReady', async () => {
-      await runStartupTasks(rolloutOptions(), ensureDefaultAdmin, startCleanScreenshotCron);
+      const options = rolloutOptions();
+      await runStartupTasks(options, ensureDefaultAdmin, startCleanScreenshotCron);
+      if (!options.startupTasks && process.env.ENABLE_SCREENSHOT_CLEANUP === 'true') {
+        startCleanScreenshotCron();
+      }
     });
 
     await app.listen({ port: env.PORT, host: env.HOST });

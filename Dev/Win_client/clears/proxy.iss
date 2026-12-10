@@ -336,6 +336,32 @@ begin
   Result := ExpandConstant('{param:OKPROXYUPDATE|0}') = '1';
 end;
 
+function OpenProcess(Access: LongWord; Inherit: Boolean; PID: LongWord): THandle;
+  external 'OpenProcess@kernel32.dll stdcall';
+function WaitForSingleObject(Handle: THandle; Milliseconds: LongWord): LongWord;
+  external 'WaitForSingleObject@kernel32.dll stdcall';
+function CloseHandle(Handle: THandle): Boolean;
+  external 'CloseHandle@kernel32.dll stdcall';
+
+function WaitForClientExit: Boolean;
+var
+  PID: Integer;
+  Client: THandle;
+begin
+  Result := True;
+  PID := StrToIntDef(ExpandConstant('{param:CLIENTPID|0}'), 0);
+  if PID <= 0 then Exit;
+  Client := OpenProcess($00100000, False, PID);
+  if Client = 0 then Exit;  // Usually already closed. Restart Manager also checks locked files.
+  try
+    Result := WaitForSingleObject(Client, 30000) = 0;
+  finally
+    CloseHandle(Client);
+  end;
+  if not Result then
+    MsgBox('PKONE Proxy is still running. Close it and retry the update.', mbError, MB_OK);
+end;
+
 function InitializeSetup: Boolean;
 begin
   Result := True;
@@ -350,7 +376,10 @@ begin
   AppendInstallLog('==================================================');
 
   if IsInPlaceUpdate then
+  begin
+    Result := WaitForClientExit;
     Exit;
+  end;
 
   AppendInstallLog('STEP 1: Stop old services / processes / tasks');
   StopAllRelatedServices;

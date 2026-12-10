@@ -25,8 +25,8 @@ i18n
   .use(LanguageDetector)
   .init({
     resources,
-    fallbackLng: 'th',
-    lng: localStorage.getItem('i18nextLng') || 'th',
+    fallbackLng: 'en',
+    lng: localStorage.getItem('i18nextLng') || 'en',
     debug: false,
     interpolation: {
       escapeValue: false

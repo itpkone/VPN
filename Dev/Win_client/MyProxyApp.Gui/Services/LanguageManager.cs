@@ -10,7 +10,7 @@ namespace MyProxyApp.Gui.Services
         public static LanguageManager Instance => _instance ??= new LanguageManager();
 
         private Dictionary<string, string> _strings = new();
-        private string _currentLanguage = "TH";
+        private string _currentLanguage = "EN";
 
         public event PropertyChangedEventHandler? PropertyChanged;
         public event EventHandler? LanguageChanged;
@@ -29,7 +29,7 @@ namespace MyProxyApp.Gui.Services
 
         private LanguageManager()
         {
-            LoadLanguage("TH");
+            LoadLanguage(_currentLanguage);
         }
 
         public void SetLanguage(string languageCode)

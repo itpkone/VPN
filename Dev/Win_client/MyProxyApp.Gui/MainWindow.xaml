@@ -4,7 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
-        Title="PKONE Proxy" Height="700" Width="360"
+        Title="PKONE Proxy" Height="720" Width="380"
         Icon="Assets/icon.png"
         WindowStartupLocation="CenterScreen"
         ResizeMode="CanResize"
@@ -65,7 +65,7 @@
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                         <TextBlock x:Name="TxtAppName"
                                   Text="PKONE Proxy"
-                                  FontSize="22"
+                                  FontSize="24"
                                   FontWeight="Bold"
                                   Foreground="{DynamicResource Brush.Accent}"/>
                         <TextBlock x:Name="TxtAppVersion"
@@ -113,7 +113,7 @@
                 <!-- Status Chip -->
                 <Border Grid.Row="2"
                         Background="{DynamicResource Brush.Card0}"
-                        CornerRadius="20"
+                        CornerRadius="14"
                         Padding="14,8"
                         HorizontalAlignment="Center"
                         Margin="0,4,0,0">
@@ -144,8 +144,8 @@
                 <TextBlock x:Name="TxtConnectedTime"
                           Grid.Row="3"
                           Text="00:00:00"
-                          FontSize="20"
-                          FontFamily="Segoe UI Light"
+                          FontSize="24"
+                          FontFamily="Segoe UI Semibold"
                           Foreground="{DynamicResource Brush.Text}"
                           HorizontalAlignment="Center"
                           Margin="0,20,0,0"/>
@@ -192,7 +192,7 @@
                      Style="{StaticResource CenterRingStyle}"
                      Width="220" Height="220"
                      Stroke="#33F5A623"
-                     StrokeThickness="18"
+                     StrokeThickness="3"
                      CacheMode="BitmapCache"/>
 
                                 <!-- Middle Ring -->
@@ -200,7 +200,7 @@
                      Style="{StaticResource CenterRingStyle}"
                      Width="152" Height="152"
                      Stroke="#3DF5A623"
-                     StrokeThickness="18"
+                     StrokeThickness="3"
                      CacheMode="BitmapCache"/>
 
                                 <!-- Inner Ring -->
@@ -208,7 +208,7 @@
                      Style="{StaticResource CenterRingStyle}"
                      Width="84" Height="84"
                      Stroke="#47F5A623"
-                     StrokeThickness="18"
+                     StrokeThickness="3"
                      CacheMode="BitmapCache"/>
 
                                 <!-- Power Button -->

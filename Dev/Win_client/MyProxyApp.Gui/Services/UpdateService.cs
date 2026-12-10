@@ -90,10 +90,11 @@ internal static class UpdateService
                         throw new InvalidDataException("Installer verification failed.");
                 }
                 if (!owner.IsLoaded) return CanConnect();
-                using var process = Process.Start(new ProcessStartInfo(path, "/OKPROXYUPDATE=1") { UseShellExecute = true });
+                using var process = Process.Start(new ProcessStartInfo(path, $"/OKPROXYUPDATE=1 /CLIENTPID={System.Environment.ProcessId}") { UseShellExecute = true });
                 if (process is null) throw new InvalidOperationException("Installer did not start.");
                 started = true;
-                owner.Close();
+                // Let the connect handler release its engine lock before OnClosed disposes it.
+                _ = owner.Dispatcher.BeginInvoke(new System.Action(() => Application.Current.Shutdown()));
                 return false;
             }
             catch (Exception)

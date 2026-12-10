@@ -4,8 +4,8 @@
   font-weight: 400;
 
   color-scheme: dark;
-  color: #F0ECE5;
-  background-color: #09090F;
+  color: #F1F5FC;
+  background-color: #0B111B;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -15,7 +15,7 @@
 
 a {
   font-weight: 500;
-  color: #F5A623;
+  color: #FFB541;
   text-decoration: inherit;
 }
 a:hover {
@@ -40,7 +40,7 @@ button {
   font-size: 1em;
   font-weight: 500;
   font-family: inherit;
-  background-color: #111118;
+  background-color: #141E2D;
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -49,7 +49,7 @@ button:hover {
 }
 button:focus,
 button:focus-visible {
-  outline: 2px solid #F5A623;
+  outline: 2px solid #FFB541;
   outline-offset: 2px;
 }
 
@@ -58,7 +58,7 @@ button:focus-visible {
   height: 5px;
 }
 ::-webkit-scrollbar-track {
-  background: #09090F;
+  background: #0B111B;
 }
 ::-webkit-scrollbar-thumb {
   background: rgba(245, 166, 35, 0.15);

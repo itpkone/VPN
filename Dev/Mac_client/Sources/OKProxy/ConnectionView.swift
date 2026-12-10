@@ -7,7 +7,7 @@ struct ConnectionView: View {
     @FocusState private var usernameFocused: Bool
 
     private let amber = Color(red: 1, green: 0.66, blue: 0.18)
-    private let card = Color(white: 0.15)
+    private let card = Color(red: 0.085, green: 0.12, blue: 0.18)
     private let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0"
 
     var body: some View {
@@ -18,15 +18,11 @@ struct ConnectionView: View {
             timer
             power
             transferRow
-            proxySettings
-            Text("PKONE Proxy v\(version)")
-                .font(.caption2)
-                .foregroundStyle(.secondary)
         }
-        .padding(14)
-        .frame(width: 360)
+        .padding(18)
+        .frame(width: 380)
         .background(
-            LinearGradient(colors: [Color(white: 0.095), Color(white: 0.13), Color(white: 0.085)],
+            LinearGradient(colors: [Color(red: 0.045, green: 0.065, blue: 0.105), card, Color(red: 0.035, green: 0.055, blue: 0.09)],
                            startPoint: .top, endPoint: .bottom)
         )
         .preferredColorScheme(.dark)
@@ -63,26 +59,6 @@ struct ConnectionView: View {
                         .keyboardShortcut(.defaultAction)
                         .disabled(session.otp.utf8.count != 6 || !session.otp.utf8.allSatisfy { (48...57).contains($0) })
                 }
-            }
-            .padding(22)
-            .frame(width: 310)
-        }
-        .sheet(isPresented: $session.showsProxySettings) {
-            VStack(alignment: .leading, spacing: 14) {
-                Text(t("Browser and app setup")).font(.headline)
-                Text("Chrome")
-                    .font(.subheadline.weight(.semibold))
-                Text(t("Open the OKProxy extension in the Chrome profile you want to use. Choose Enable OKProxy when the local proxy is ready."))
-                Divider()
-                Text(t("Other browsers and apps"))
-                    .font(.subheadline.weight(.semibold))
-                Text(t("Enter this address in the app’s proxy settings."))
-                Text("HTTP or SOCKS5 · \(SingBox.host):\(String(SingBox.port))")
-                    .font(.system(.callout, design: .monospaced))
-                    .textSelection(.enabled)
-                Button(t("Done")) { session.showsProxySettings = false }
-                    .keyboardShortcut(.defaultAction)
-                    .frame(maxWidth: .infinity, alignment: .trailing)
             }
             .padding(22)
             .frame(width: 310)
@@ -128,8 +104,8 @@ struct ConnectionView: View {
                 .disabled(session.active)
                 .onSubmit(performPowerAction)
                 .padding(9)
-                .background(Color(white: 0.18))
-                .overlay(Rectangle().strokeBorder(Color.white.opacity(0.09)))
+                .background(Color.black.opacity(0.24), in: RoundedRectangle(cornerRadius: 9))
+                .overlay(RoundedRectangle(cornerRadius: 9).strokeBorder(usernameFocused ? amber : Color.white.opacity(0.12)))
         }
         .padding(13)
         .background(card, in: RoundedRectangle(cornerRadius: 16))
@@ -154,7 +130,7 @@ struct ConnectionView: View {
         TimelineView(.periodic(from: .now, by: 1)) { timeline in
             let seconds = session.connectedAt.map { max(0, Int(timeline.date.timeIntervalSince($0))) } ?? 0
             Text(String(format: "%02d:%02d:%02d", seconds / 3600, (seconds / 60) % 60, seconds % 60))
-                .font(.system(size: 20).monospacedDigit())
+                .font(.system(size: 24, weight: .medium, design: .rounded).monospacedDigit())
                 .accessibilityLabel(t("Connection time"))
                 .accessibilityValue("\(seconds) seconds")
         }
@@ -167,22 +143,22 @@ struct ConnectionView: View {
                 Image(nsImage: mapImage)
                     .resizable()
                     .scaledToFill()
-                    .opacity(0.3)
+                    .opacity(0.17)
                     .accessibilityHidden(true)
             }
-            Circle().strokeBorder(Color.white.opacity(0.07), lineWidth: 13)
+            Circle().strokeBorder(Color.white.opacity(0.07), lineWidth: 1.5)
                 .frame(width: 218, height: 218)
-            Circle().strokeBorder(session.ready ? amber.opacity(0.45) : Color.white.opacity(0.12), lineWidth: 6)
+            Circle().strokeBorder(session.ready ? amber.opacity(0.45) : Color.white.opacity(0.12), lineWidth: 3)
                 .frame(width: 173, height: 173)
             Button(action: performPowerAction) {
                 ZStack {
                     Circle().fill(RadialGradient(
-                        colors: session.ready ? [amber.opacity(0.65), Color(white: 0.19)] :
-                            [Color(white: 0.32), Color(white: 0.17)],
+                        colors: session.ready ? [.mint, Color(red: 0.02, green: 0.38, blue: 0.32)] :
+                            [Color(red: 0.24, green: 0.32, blue: 0.43), card],
                         center: .init(x: 0.38, y: 0.34), startRadius: 3, endRadius: 94
                     ))
                     Image(systemName: "power")
-                        .font(.system(size: 39, weight: .light))
+                        .font(.system(size: 39, weight: .medium))
                         .foregroundStyle(.white)
                 }
                 .frame(width: 148, height: 148)
@@ -203,7 +179,9 @@ struct ConnectionView: View {
             transfer(symbol: "arrow.up.to.line", label: "Upload", rate: session.uploadRate)
         }
         .padding(.horizontal, 12)
-        .help(t("Traffic through the local OKProxy proxy."))
+        .padding(.vertical, 14)
+        .background(card, in: RoundedRectangle(cornerRadius: 16))
+        .overlay(Divider().frame(height: 28))
     }
 
     private func transfer(symbol: String, label: String, rate: Double?) -> some View {
@@ -217,27 +195,6 @@ struct ConnectionView: View {
             Image(systemName: symbol).foregroundStyle(amber)
         }
 
-    }
-
-    private var proxySettings: some View {
-        Button { session.showsProxySettings = true } label: {
-            HStack(spacing: 10) {
-                Image(systemName: "macwindow.on.rectangle")
-                    .foregroundStyle(amber)
-                    .frame(width: 30, height: 30)
-                    .background(Color(white: 0.10), in: RoundedRectangle(cornerRadius: 8))
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(t("Browser and app setup")).font(.callout.weight(.semibold))
-                    Text(t("Chrome extension or manual setup")).font(.caption).foregroundStyle(.secondary)
-                }
-                Spacer()
-                Image(systemName: "chevron.right").font(.caption).foregroundStyle(.secondary)
-            }
-            .padding(12)
-            .background(card, in: RoundedRectangle(cornerRadius: 16))
-            .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(Color.white.opacity(0.06)))
-        }
-        .buttonStyle(.plain)
     }
 
     private func t(_ text: String) -> String { session.language.text(text) }

@@ -12,7 +12,7 @@ import BlockIcon from '@mui/icons-material/Block';
 import SettingsIcon from '@mui/icons-material/Settings';
 import DashboardIcon from '@mui/icons-material/Dashboard';
 import LanguageIcon from '@mui/icons-material/Language';
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, useLocation, Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import logo from '../assets/logo.png';
 
@@ -25,6 +25,7 @@ const drawerWidth = 240;
 
 const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const { t, i18n } = useTranslation();
   const userRole = localStorage.getItem("role");
   const [languageAnchorEl, setLanguageAnchorEl] = React.useState<null | HTMLElement>(null);
@@ -121,17 +122,17 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
               </Link>
             )}
           </Box>
-          <List sx={{ flexGrow: 1 }}>
+          <List sx={{ flexGrow: 1, borderTop: 1, borderColor: "divider", pt: 2 }}>
             {userRole !== 'it-hardware' && (
             <ListItem disablePadding>
-              <ListItemButton onClick={() => navigate("/")}>
+              <ListItemButton selected={pathname === "/"} onClick={() => navigate("/")}>
                 <DashboardIcon sx={{ mr: 2 }} />
                 <ListItemText primary={t('sidebar.dashboard')} />
               </ListItemButton>
             </ListItem>
             )}
             <ListItem disablePadding>
-              <ListItemButton onClick={() => navigate("/user-manage")}>
+              <ListItemButton selected={pathname === "/user-manage"} onClick={() => navigate("/user-manage")}>
                 <GroupIcon sx={{ mr: 2 }} />
                 <ListItemText primary={t('sidebar.userManagement')} />
               </ListItemButton>
@@ -139,14 +140,14 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
             {/* Group / Admin / Blacklist: all backend roles (BE enforces scope,
                 rank & read-only). Website / Server / Settings: dev only. */}
             <ListItem disablePadding>
-              <ListItemButton onClick={() => navigate("/groups")}>
+              <ListItemButton selected={pathname === "/groups"} onClick={() => navigate("/groups")}>
                 <GroupWorkIcon sx={{ mr: 2 }} />
                 <ListItemText primary={t('sidebar.groupManagement')} />
               </ListItemButton>
             </ListItem>
             {userRole === 'dev' && (
               <ListItem disablePadding>
-                <ListItemButton onClick={() => navigate("/websites")}>
+                <ListItemButton selected={pathname === "/websites"} onClick={() => navigate("/websites")}>
                   <LanguageIcon sx={{ mr: 2 }} />
                   <ListItemText primary={t('sidebar.websiteManagement')} />
                 </ListItemButton>
@@ -154,7 +155,7 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
             )}
             {userRole === 'dev' && (
               <ListItem disablePadding>
-                <ListItemButton onClick={() => navigate("/servers")}>
+                <ListItemButton selected={pathname === "/servers"} onClick={() => navigate("/servers")}>
                   <StorageIcon sx={{ mr: 2 }} />
                   <ListItemText primary={t('sidebar.serverManagement')} />
                 </ListItemButton>
@@ -163,7 +164,7 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
             {/* Admin Management menu hidden per request. Route /admins still works by URL. */}
             {userRole !== 'it-hardware' && (
             <ListItem disablePadding>
-              <ListItemButton onClick={() => navigate("/blocks")}>
+              <ListItemButton selected={pathname === "/blocks"} onClick={() => navigate("/blocks")}>
                 <BlockIcon sx={{ mr: 2 }} />
                 <ListItemText primary={t('sidebar.blacklistManagement')} />
               </ListItemButton>
@@ -171,14 +172,14 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
             )}
             {userRole === 'dev' && (
               <ListItem disablePadding>
-                <ListItemButton onClick={() => navigate("/settings")}>
+                <ListItemButton selected={pathname === "/settings"} onClick={() => navigate("/settings")}>
                   <SettingsIcon sx={{ mr: 2 }} />
                   <ListItemText primary={t('sidebar.settingManagement')} />
                 </ListItemButton>
               </ListItem>
             )}
             <ListItem disablePadding>
-              <ListItemButton onClick={() => navigate("/admin-manage")}>
+              <ListItemButton selected={pathname === "/admin-manage"} onClick={() => navigate("/admin-manage")}>
                 <GroupIcon sx={{ mr: 2 }} />
                 <ListItemText primary={t('sidebar.adminManagement')} />
               </ListItemButton>

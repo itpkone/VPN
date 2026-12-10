@@ -11,7 +11,6 @@ final class ProxySession: ObservableObject {
     @Published var otp = ""
     @Published var needsOTP = false
     @Published private(set) var enrollmentURI: String?
-    @Published var showsProxySettings = false
     @Published private(set) var connectedAt: Date?
     @Published private(set) var status = "Disconnected"
     @Published private(set) var active = false

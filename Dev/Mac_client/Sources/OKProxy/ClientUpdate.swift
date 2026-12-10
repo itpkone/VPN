@@ -91,7 +91,7 @@ enum ClientUpdate {
         alert.messageText = required ? "PKONE Proxy update required" : "PKONE Proxy update available"
         let version = release.Version.hasSuffix(".0") ? String(release.Version.dropLast(2)) : release.Version
         let prompt = required ? "Install v\(version) before connecting." : "Download v\(version)?"
-        alert.informativeText = [prompt, release.Notes, "Open the disk image, quit PKONE Proxy and drag the new app to Applications."]
+        alert.informativeText = [prompt, release.Notes, "PKONE Proxy will quit when the disk image opens. Drag the new app to Applications to finish."]
             .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: "\n\n")
         alert.addButton(withTitle: "Download")
         alert.addButton(withTitle: "Later")
@@ -115,6 +115,10 @@ enum ClientUpdate {
         guard NSWorkspace.shared.open(destination) else {
             throw ProxyError("Open the installer from the Mac download link.")
         }
+        NSApp.terminate(nil)
+        // Never continue into a connection while termination is pending.
+        withUnsafeCurrentTask { $0?.cancel() }
+        try Task.checkCancellation()
     }
 
     private static func parseVersion(_ value: String) -> [Int]? {

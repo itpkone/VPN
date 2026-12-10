@@ -1063,20 +1063,20 @@ namespace MyProxyApp.Gui
             if (connected)
             {
                 // Green connected state (LimeGreen-based)
-                StatusIndicator.Fill = new SolidColorBrush(Color.FromRgb(50, 205, 50));
-                TxtStatus.Foreground = new SolidColorBrush(Color.FromRgb(50, 205, 50));
+                StatusIndicator.Fill = new SolidColorBrush(Color.FromRgb(54, 211, 166));
+                TxtStatus.Foreground = new SolidColorBrush(Color.FromRgb(54, 211, 166));
 
-                RingOuter.Stroke = new SolidColorBrush(Color.FromArgb(51, 50, 205, 50));
-                RingMiddle.Stroke = new SolidColorBrush(Color.FromArgb(61, 50, 205, 50));
-                RingInner.Stroke = new SolidColorBrush(Color.FromArgb(71, 50, 205, 50));
+                RingOuter.Stroke = new SolidColorBrush(Color.FromArgb(51, 54, 211, 166));
+                RingMiddle.Stroke = new SolidColorBrush(Color.FromArgb(61, 54, 211, 166));
+                RingInner.Stroke = new SolidColorBrush(Color.FromArgb(71, 54, 211, 166));
 
                 var brush = new RadialGradientBrush();
                 brush.Center = new Point(0.4, 0.4);
                 brush.GradientOrigin = new Point(0.4, 0.4);
                 brush.RadiusX = 0.6;
                 brush.RadiusY = 0.6;
-                brush.GradientStops.Add(new GradientStop(Color.FromRgb(50, 205, 50), 0));
-                brush.GradientStops.Add(new GradientStop(Color.FromRgb(34, 170, 34), 1));
+                brush.GradientStops.Add(new GradientStop(Color.FromRgb(54, 211, 166), 0));
+                brush.GradientStops.Add(new GradientStop(Color.FromRgb(6, 117, 97), 1));
 
                 var template = BtnPower.Template;
                 if (template != null)
@@ -1088,20 +1088,20 @@ namespace MyProxyApp.Gui
             else
             {
                 // Disconnected state (muted gray)
-                StatusIndicator.Fill = new SolidColorBrush(Color.FromRgb(128, 128, 128));
-                TxtStatus.Foreground = new SolidColorBrush(Color.FromRgb(128, 128, 128));
+                StatusIndicator.Fill = new SolidColorBrush(Color.FromRgb(150, 168, 192));
+                TxtStatus.Foreground = new SolidColorBrush(Color.FromRgb(150, 168, 192));
 
-                RingOuter.Stroke = new SolidColorBrush(Color.FromArgb(51, 128, 128, 128));
-                RingMiddle.Stroke = new SolidColorBrush(Color.FromArgb(61, 128, 128, 128));
-                RingInner.Stroke = new SolidColorBrush(Color.FromArgb(71, 128, 128, 128));
+                RingOuter.Stroke = new SolidColorBrush(Color.FromArgb(51, 150, 168, 192));
+                RingMiddle.Stroke = new SolidColorBrush(Color.FromArgb(61, 150, 168, 192));
+                RingInner.Stroke = new SolidColorBrush(Color.FromArgb(71, 150, 168, 192));
 
                 var brush = new RadialGradientBrush();
                 brush.Center = new Point(0.4, 0.4);
                 brush.GradientOrigin = new Point(0.4, 0.4);
                 brush.RadiusX = 0.6;
                 brush.RadiusY = 0.6;
-                brush.GradientStops.Add(new GradientStop(Color.FromRgb(100, 100, 100), 0));
-                brush.GradientStops.Add(new GradientStop(Color.FromRgb(60, 60, 60), 1));
+                brush.GradientStops.Add(new GradientStop(Color.FromRgb(61, 82, 110), 0));
+                brush.GradientStops.Add(new GradientStop(Color.FromRgb(22, 32, 48), 1));
 
                 var template = BtnPower.Template;
                 if (template != null)
@@ -1181,7 +1181,7 @@ namespace MyProxyApp.Gui
 
             var stackPanel = new StackPanel();
 
-            var activeBrush = new SolidColorBrush(Color.FromRgb(50, 205, 50));
+            var activeBrush = new SolidColorBrush(Color.FromRgb(54, 211, 166));
             foreach (var (code, country, label) in new[]
             {
                 ("EN", "gb", "English"),
