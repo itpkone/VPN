@@ -22,6 +22,7 @@ interface SidebarProps {
 }
 
 const drawerWidth = 240;
+const collapsedWidth = 56; // 40px toggle with 8px on either side
 
 const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
   const navigate = useNavigate();
@@ -79,12 +80,15 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
       {/* Small toggle button when collapsed */}
       {!open && (
         <IconButton
+          aria-label="Open navigation"
           onClick={() => setOpen(true)}
           sx={{
             position: "fixed",
             top: 16,
-            left: 16,
-            zIndex: 1300,
+            left: 8,
+            width: 40,
+            height: 40,
+            zIndex: (theme) => theme.zIndex.drawer,
             bgcolor: "background.paper",
             boxShadow: 3
           }}
@@ -97,7 +101,7 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
         variant="persistent"
         open={open}
         sx={{
-          width: open ? drawerWidth : 0,
+          width: open ? drawerWidth : collapsedWidth,
           flexShrink: 0,
           transition: "width 0.3s",
           "& .MuiDrawer-paper": {
@@ -108,7 +112,7 @@ const Sidebar: React.FC<SidebarProps> = ({ open, setOpen }) => {
       >
         <Box sx={{ display: "flex", flexDirection: "column", height: "100%" }}>
           <Box sx={{ p: 2, display: "flex", alignItems: "center" }}>
-            <IconButton onClick={() => setOpen(!open)}><MenuIcon /></IconButton>
+            <IconButton aria-label="Collapse navigation" onClick={() => setOpen(!open)}><MenuIcon /></IconButton>
             {open && (
               <Link to="/" style={{ textDecoration: "none" }}>
                 <Box

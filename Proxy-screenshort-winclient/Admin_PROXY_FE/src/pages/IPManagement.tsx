@@ -87,11 +87,8 @@ const IPManagement: React.FC = () => {
           display: "flex",
           flexDirection: "column",
           alignItems: "flex-start",
-          width: `calc(100% - ${sidebarOpen ? 240 : 0}px)`,
-          boxSizing: 'border-box',
-          transition: 'margin-left 0.3s',
-          ml: sidebarOpen ? '-20%' : '-40%',
-          mr: sidebarOpen ? '-20%' : '-20%',
+          minWidth: 0,
+          overflowX: "auto",
         }}
       >
         <Typography variant="h4" mb={2}><DnsTwoToneIcon /> {t('ipManagement.title')}</Typography>

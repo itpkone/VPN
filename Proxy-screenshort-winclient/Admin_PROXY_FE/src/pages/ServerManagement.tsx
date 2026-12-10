@@ -264,12 +264,11 @@ const ServerManagement: React.FC = () => {
 
         {role === "dev" && (
           <Button
-          variant="contained"
-          color="primary"
-          sx={{ mb: 2 }}
-          onClick={() => setOpenCreate(true)}
+            variant="contained"
+            startIcon={<AddIcon />}
+            sx={{ alignSelf: "flex-start", mb: 2 }}
+            onClick={() => setOpenCreate(true)}
           >
-            <AddIcon sx={{ mr: 1 }} />
             {t("serverManagement.createServer")}
           </Button>
         )}
