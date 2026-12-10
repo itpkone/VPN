@@ -337,21 +337,19 @@ const UserManagement: React.FC<{ accountType?: "user" | "admin" }> = ({ accountT
       >
         <Typography variant="h4" mb={2}> <GroupTwoToneIcon /> {t(accountType === 'user' ? 'userManagement.title' : 'userManagement.adminTitle')}</Typography>
 
-        <Box sx={{ width: "100%", display: "flex", justifyContent: "space-between", alignItems: "center", mb: 2 }}>
+        <Box sx={{ width: "100%", display: "flex", flexWrap: "wrap", gap: 2, justifyContent: "space-between", alignItems: "center", mb: 2 }}>
           {canCreateAcc && (
-            <Box sx={{ display: "flex", gap: 2 }}>
-              <Button variant="contained" color="primary" sx={{ mb: 2 }} onClick={() => { setFormError(""); setOpenCreate(true); }} >
-                <AddIcon sx={{ mr: 1 }} />{t(accountType === 'user' ? 'userManagement.createUser' : 'userManagement.createAdmin')}
-              </Button>
-            </Box>
+            <Button variant="contained" startIcon={<AddIcon />} onClick={() => { setFormError(""); setOpenCreate(true); }}>
+              {t(accountType === 'user' ? 'userManagement.createUser' : 'userManagement.createAdmin')}
+            </Button>
           )}
-          <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <Box sx={{ display: "flex", flexWrap: "wrap", gap: 2, alignItems: "center" }}>
             <TextField
               select
               size="small"
               value={selectedRole}
               onChange={(e) => setSelectedRole(e.target.value)}
-              sx={{ mr: 2, minWidth: 140, textAlign: "left" }}
+              sx={{ minWidth: 140, textAlign: "left" }}
             >
               <MenuItem value="all">{t('common.allRoles')}</MenuItem>
               {roleOptions.map((r) => (
@@ -366,7 +364,7 @@ const UserManagement: React.FC<{ accountType?: "user" | "admin" }> = ({ accountT
               size="small"
               value={selectedGroup}
               onChange={(e) => setSelectedGroup(e.target.value)}
-              sx={{ mr: 2, minWidth: 200, textAlign: "left" }}
+              sx={{ minWidth: 200, textAlign: "left" }}
             >
               <MenuItem value="all">{t('common.allGroups')}</MenuItem>
               {groups.map((g) => (
@@ -380,7 +378,6 @@ const UserManagement: React.FC<{ accountType?: "user" | "admin" }> = ({ accountT
               placeholder={t('userManagement.searchPlaceholder')}
               size="small"
               value={searchTerm}
-              sx={{ mr: 2 }}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
             <SiteFilter

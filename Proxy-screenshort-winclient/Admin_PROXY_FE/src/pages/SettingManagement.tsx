@@ -123,7 +123,7 @@ const SettingManagement: React.FC = () => {
           alignItems: "stretch",
         }}
       >
-        <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 2 }}>
+        <Box sx={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 2, mb: 2 }}>
           <Typography variant="h4">
             <SettingsTwoToneIcon /> {t('sidebar.settingManagement')}
           </Typography>
@@ -147,6 +147,7 @@ const SettingManagement: React.FC = () => {
           </Typography>
           <Box sx={{ display: "flex", flexWrap: "wrap", alignItems: "flex-start", gap: 2 }}>
             <TextField
+              size="small"
               label="Check-user requests per minute per IP"
               type="number"
               value={vpnLimit}

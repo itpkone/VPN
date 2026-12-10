@@ -155,19 +155,11 @@ const BlackListManagement: React.FC = () => {
       <Sidebar open={sidebarOpen} setOpen={setSidebarOpen} />
       <Box sx={{ flexGrow: 1, minWidth: 0, overflow: "auto", p: 3, display: "flex", flexDirection: "column", alignItems: "stretch" }}>
 
-        <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 2 }}>
+        <Box sx={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 2, mb: 2 }}>
           <Typography variant="h4">
             <BlockTwoToneIcon /> {t("blacklistManagement.title")}
           </Typography>
-          {isDev && <Box sx={{ display: "flex", gap: 1 }}>
-            <Button
-              variant="outlined"
-              color="warning"
-              startIcon={<SyncIcon />}
-              onClick={handleOpenConfirm}
-            >
-              Update Blocklist
-            </Button>
+          {isDev && <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
             <Button
               variant="contained"
               color="primary"
@@ -175,6 +167,14 @@ const BlackListManagement: React.FC = () => {
               onClick={() => setOpenCreate(true)}
             >
               {t("blacklistManagement.addBlacklist")}
+            </Button>
+            <Button
+              variant="outlined"
+              color="warning"
+              startIcon={<SyncIcon />}
+              onClick={handleOpenConfirm}
+            >
+              Update Blocklist
             </Button>
           </Box>}
         </Box>

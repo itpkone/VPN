@@ -115,7 +115,7 @@ const WebsiteManagement: React.FC = () => {
           alignItems: "stretch",
         }}
       >
-        <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 2 }}>
+        <Box sx={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 2, mb: 2 }}>
           <Typography variant="h4">
             <LanguageIcon sx={{ verticalAlign: "middle", mr: 1 }} />
             {t("sidebar.websiteManagement")}
@@ -127,7 +127,7 @@ const WebsiteManagement: React.FC = () => {
           )}
         </Box>
 
-        <TableContainer component={Paper} sx={{ width: "100%", overflowX: "auto", mt: 2 }}>
+        <TableContainer component={Paper} sx={{ width: "100%", overflowX: "auto" }}>
           <Table sx={{ minWidth: 650 }}>
             <TableHead>
               <TableRow>

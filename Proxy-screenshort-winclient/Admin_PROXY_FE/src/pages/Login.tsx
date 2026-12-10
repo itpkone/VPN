@@ -14,6 +14,7 @@ const Login: React.FC = () => {
   const { t, i18n } = useTranslation();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
@@ -26,6 +27,7 @@ const Login: React.FC = () => {
   }, [navigate]);
 
   const handleLogin = async () => {
+    if (submitting) return;
     setError("");
     if (!username) {
       setError(t('login.usernameRequired'));
@@ -35,6 +37,7 @@ const Login: React.FC = () => {
       setError(t('login.passwordRequired'));
       return;
     }
+    setSubmitting(true);
     try {
       const res = await userLogin({ username, password });
       if (!res?.data?.token) {
@@ -51,6 +54,8 @@ const Login: React.FC = () => {
       navigate("/");
     } catch (err: any) {
       setError(err?.response?.data?.message || err?.message || t('login.loginFailed'));
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -92,6 +97,12 @@ const Login: React.FC = () => {
 
   return (
     <Box
+      component="form"
+      noValidate
+      onSubmit={(event) => {
+        event.preventDefault();
+        void handleLogin();
+      }}
       sx={{
         maxWidth: 440,
         mx: "auto",
@@ -115,6 +126,7 @@ const Login: React.FC = () => {
         label={t('login.username')}
         fullWidth
         margin="normal"
+        autoComplete="username"
         value={username}
         onChange={(e) => setUsername(e.target.value)}
         required
@@ -124,6 +136,7 @@ const Login: React.FC = () => {
         type="password"
         fullWidth
         margin="normal"
+        autoComplete="current-password"
         value={password}
         onChange={(e) => setPassword(e.target.value)}
         required
@@ -133,6 +146,7 @@ const Login: React.FC = () => {
             endAdornment: (
               <InputAdornment position="end">
                 <IconButton
+                  type="button"
                   edge="end"
                   onClick={() => setShowPassword((prev) => !prev)}
                 >
@@ -143,13 +157,14 @@ const Login: React.FC = () => {
           },
         }}
       />
-      <Button variant="contained" color="primary" fullWidth onClick={handleLogin} sx={{ mt: 2 }}>
+      <Button variant="contained" color="primary" fullWidth type="submit" disabled={submitting} sx={{ mt: 2 }}>
         {t('login.loginButton')}
       </Button>
 
       {/* Language Toggle */}
       <Box sx={{ display: 'flex', justifyContent: 'center', mt: 2 }}>
         <Button
+          type="button"
           variant="text"
           onClick={handleLanguageClick}
           startIcon={

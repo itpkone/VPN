@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import UploadFileIcon from "@mui/icons-material/UploadFile";
+import { useEffect, useRef, useState } from "react";
 import { Alert, Box, Button, Checkbox, FormControlLabel, Paper, TextField, Typography } from "@mui/material";
 import api from "../api/axios";
 
@@ -6,6 +7,7 @@ type Release = { version: string; minimum: string; notes: string; revision: numb
 
 
 export default function ClientRelease({ platform }: { platform: "windows" | "mac" }) {
+  const picker = useRef<HTMLInputElement>(null);
   const mac = platform === "mac";
   const label = mac ? "Mac" : "Windows";
   const endpoint = "/setting/" + platform;
@@ -64,12 +66,17 @@ export default function ClientRelease({ platform }: { platform: "windows" | "mac
     </Typography>
     {message && <Alert severity="error">{message}</Alert>}
     <Box component="fieldset" disabled={busy || current === undefined}
-      sx={{ display: "flex", gap: 2, flexWrap: "wrap", border: 0, p: 0, m: 0, alignItems: "center" }}>
+      sx={{ display: "flex", gap: 2, flexWrap: "wrap", minWidth: 0, border: 0, p: 0, m: 0, alignItems: "center" }}>
       <TextField label="New version" placeholder="1.0" value={version} onChange={e => setVersion(e.target.value.trim())} />
       <TextField label="Minimum version" disabled={required} value={required ? version : minimum} onChange={e => setMinimum(e.target.value.trim())} />
       <FormControlLabel label="Require latest version" control={<Checkbox checked={required} onChange={e => setRequired(e.target.checked)} />} />
       <TextField fullWidth multiline label="Release notes" value={notes} onChange={e => setNotes(e.target.value)} />
-      <input key={current?.revision} type="file" accept={mac ? ".dmg" : ".exe"} aria-label={label + " installer"} onChange={e => setFile(e.target.files?.[0])} />
+      <Button variant="outlined" startIcon={<UploadFileIcon />} disabled={busy || current === undefined}
+        onClick={() => picker.current?.click()}>
+        Choose {mac ? ".dmg" : ".exe"}
+      </Button>
+      {file && <Typography variant="body2" sx={{ overflowWrap: "anywhere" }}>{file.name}</Typography>}
+      <input hidden ref={picker} key={current?.revision} type="file" accept={mac ? ".dmg" : ".exe"} aria-label={label + " installer"} onChange={e => setFile(e.target.files?.[0])} />
       <Button variant="contained" disabled={!version || !file || busy || current === undefined} onClick={publish}>
         {busy ? "Publishing…" : "Publish " + label + " update"}
       </Button>

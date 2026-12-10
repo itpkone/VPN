@@ -67,10 +67,15 @@ const theme = createTheme({
       styleOverrides: {
         root: {
           borderRadius: 10,
-          padding: "8px 20px",
+          minHeight: 40,
+          padding: "7px 16px",
+          lineHeight: 1.5,
+          "&.MuiButton-sizeSmall": { minHeight: 32, padding: "4px 10px" },
+          "&.MuiButton-sizeLarge": { minHeight: 48, padding: "10px 20px" },
           fontWeight: 600,
         },
         containedPrimary: {
+          "&.Mui-disabled": { background: "rgba(169, 185, 207, 0.12)", color: "#91A1B7" },
           background: "linear-gradient(135deg, #FFB541 0%, #D4891A 100%)",
           color: "#0A0A0F",
           boxShadow: "none",

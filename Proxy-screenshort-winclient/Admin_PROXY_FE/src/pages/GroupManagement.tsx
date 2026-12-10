@@ -369,8 +369,7 @@ const GroupManagement: React.FC = () => {
                 </Typography>
 
                 {isDev && (
-                    <Button variant="contained" color="primary" sx={{ mb: 2 }} onClick={openCreateModal}>
-                        <AddIcon sx={{ mr: 1 }} />
+                    <Button variant="contained" color="primary" startIcon={<AddIcon />} sx={{ alignSelf: "flex-start", mb: 2 }} onClick={openCreateModal}>
                         {t('groupManagement.createGroup')}
                     </Button>
                 )}
