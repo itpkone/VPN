@@ -1,6 +1,6 @@
 #define MyAppId "OKProxyApp"
 #define MyAppName "PKONE Proxy"
-#define MyAppVersion "1.1"
+#define MyAppVersion "1.0"
 #define MyAppExeName "PKONE Proxy.exe"
 #ifndef PublishSource
   #define PublishSource "..\publish"

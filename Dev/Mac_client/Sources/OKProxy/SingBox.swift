@@ -7,6 +7,8 @@ enum SingBox {
     static let statsPort = 2081
 
     static func executable() throws -> URL {
+        if let bundled = Bundle.main.url(forAuxiliaryExecutable: "sing-box"),
+           FileManager.default.isExecutableFile(atPath: bundled.path) { return bundled }
         for path in ["/opt/homebrew/bin/sing-box", "/usr/local/bin/sing-box"] {
             if FileManager.default.isExecutableFile(atPath: path) { return URL(fileURLWithPath: path) }
         }

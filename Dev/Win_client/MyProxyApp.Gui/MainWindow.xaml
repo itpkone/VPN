@@ -165,18 +165,15 @@
                         </Style>
                     </Grid.Resources>
 
-                    <!-- World Map Background — negative horizontal margin escapes
-                         the parent Grid's 16px padding so the map spans the full
-                         app width edge-to-edge. -->
-                    <Image x:Name="WorldMapImage"
-                       Grid.Row="0"
-                       Source="Assets/world_map.png"
-                       Stretch="UniformToFill"
-                       Opacity="0.15"
-                       HorizontalAlignment="Stretch"
-                       VerticalAlignment="Stretch"
-                       Margin="-16,16,-16,20"
-                       CacheMode="BitmapCache"/>
+                    <Image Grid.Row="0" Source="Assets/world_map.png" Stretch="UniformToFill"
+                           Opacity="0.8" ClipToBounds="True" IsHitTestVisible="False">
+                        <Image.OpacityMask>
+                            <RadialGradientBrush>
+                                <GradientStop Color="White" Offset="0.55"/>
+                                <GradientStop Color="Transparent" Offset="1"/>
+                            </RadialGradientBrush>
+                        </Image.OpacityMask>
+                    </Image>
 
                     <!-- Rings + Button -->
                     <Grid x:Name="PowerVisualHost" Grid.Row="0" Margin="12,10,12,10">
@@ -190,9 +187,9 @@
                                 <!-- Outer Ring -->
                                 <Ellipse x:Name="RingOuter"
                      Style="{StaticResource CenterRingStyle}"
-                     Width="220" Height="220"
+                     Width="174" Height="174"
                      Stroke="#33F5A623"
-                     StrokeThickness="3"
+                     StrokeThickness="1.5"
                      CacheMode="BitmapCache"/>
 
                                 <!-- Middle Ring -->
@@ -200,7 +197,7 @@
                      Style="{StaticResource CenterRingStyle}"
                      Width="152" Height="152"
                      Stroke="#3DF5A623"
-                     StrokeThickness="3"
+                     StrokeThickness="1.5"
                      CacheMode="BitmapCache"/>
 
                                 <!-- Inner Ring -->
@@ -208,12 +205,12 @@
                      Style="{StaticResource CenterRingStyle}"
                      Width="84" Height="84"
                      Stroke="#47F5A623"
-                     StrokeThickness="3"
+                     StrokeThickness="1.5"
                      CacheMode="BitmapCache"/>
 
                                 <!-- Power Button -->
                                 <Button x:Name="BtnPower"
-                    Width="148" Height="148"
+                    Width="126" Height="126"
                     Background="Transparent"
                     BorderBrush="Transparent"
                     BorderThickness="0"

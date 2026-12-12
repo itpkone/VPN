@@ -1,5 +1,5 @@
 import { createHash, randomUUID, sign } from 'node:crypto';
-import { mkdir, readFile, rename, unlink, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, rename, unlink, writeFile } from 'node:fs/promises';
 import { createReadStream } from 'node:fs';
 import { join } from 'node:path';
 import type { FastifyInstance } from 'fastify';
@@ -9,6 +9,10 @@ import { authMiddleware, requireRole } from '../middlewares/auth';
 const Release = model('WindowsRelease', new Schema({
     _id: String, version: String, minimum: String, notes: String, installer: String,
     payload: String, signature: String, revision: Number,
+    previousRelease: {
+        version: String, minimum: String, notes: String, installer: String,
+        payload: String, signature: String,
+    },
 }));
 const limit = 95 * 1024 * 1024;
 
@@ -86,13 +90,21 @@ export default async function clientUpdates(app: FastifyInstance, options: { pla
         const version = field('version');
         const minimum = field('minimum');
         const notes = field('notes');
+        // Snapshot before reading the revision. A later publisher's winning installer
+        // cannot be in this snapshot: it must read our new revision before writing it.
+        await mkdir(directory, { recursive: true, mode: 0o700 });
+        const candidates = (await readdir(directory, { withFileTypes: true }))
+            .filter(entry => entry.isFile() && (installerName.test(entry.name) ||
+                (mac && /^mac-\d+\.\d+\.dmg$/.test(entry.name))))
+            .map(entry => entry.name);
         const previous = await Release.findById(channel).lean();
         const revision = previous?.revision ?? 0;
         if (field('revision') !== String(revision)) return reply.error('Refresh release settings.', 409);
-        if (!(versionNumber(minimum) <= versionNumber(version)) || notes.length > 1000 ||
-            (previous && (versionNumber(version) <= versionNumber(previous.version!) ||
-                versionNumber(minimum) < versionNumber(previous.minimum!)))) {
-            return reply.error('Use a newer version and a valid minimum version.');
+        if (!(versionNumber(minimum) <= versionNumber(version))) {
+            return reply.error('Enter valid versions. Minimum version must be at or below the release version.');
+        }
+        if (notes.length > 1000) {
+            return reply.error('Release notes must be 1,000 characters or fewer.');
         }
         if (form.filename !== filename(version) || !isInstaller(bytes, mac)) {
             return reply.error('Choose a valid ' + filename(version));
@@ -106,14 +118,34 @@ export default async function clientUpdates(app: FastifyInstance, options: { pla
         const signature = sign('RSA-SHA256', payload, key).toString('base64');
         await storeInstaller(directory, installer, bytes);
         const record = { version, minimum, notes, installer, payload: payload.toString('base64'), signature };
+        const previousRelease = previous && {
+            version: previous.version, minimum: previous.minimum, notes: previous.notes,
+            installer: previous.installer, payload: previous.payload, signature: previous.signature,
+        };
+        let published = false;
         try {
             const saved = await Release.updateOne({ _id: channel, revision },
-                { $set: record, $inc: { revision: 1 } }, { upsert: !previous });
-            if (saved.modifiedCount || saved.upsertedCount) return reply.success({ version, minimum, notes, revision: revision + 1 });
+                { $set: { ...record, previousRelease }, $inc: { revision: 1 } }, { upsert: !previous });
+            published = Boolean(saved.modifiedCount || saved.upsertedCount);
         } catch (error: any) {
             if (error.code !== 11000) throw error;
         }
-        await unlink(join(directory, installer));
-        return reply.error('Another release was published. Refresh first.', 409);
+        if (!published) {
+            await unlink(join(directory, installer)).catch((error: NodeJS.ErrnoException) => {
+                if (error.code !== 'ENOENT') throw error;
+            });
+            return reply.error('Another release was published. Refresh first.', 409);
+        }
+        for (const candidate of candidates) {
+            if (candidate === previous?.installer || candidate === installer) continue;
+            try {
+                await unlink(join(directory, candidate));
+            } catch (error) {
+                if ((error as NodeJS.ErrnoException).code !== 'ENOENT') {
+                    req.log.warn({ err: error, channel, candidate }, 'Could not remove old installer');
+                }
+            }
+        }
+        return reply.success({ version, minimum, notes, revision: revision + 1 });
     });
 }

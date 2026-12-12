@@ -23,7 +23,7 @@ if %ERRORLEVEL% neq 0 (
 
 echo.
 echo Running...
-set EXE=MyProxyApp.Gui\bin\Debug\net8.0-windows\OK-proxy.exe
+set EXE=MyProxyApp.Gui\bin\Debug\net10.0-windows\OK-proxy.exe
 if exist "%EXE%" (
     start "" "%EXE%"
 ) else (

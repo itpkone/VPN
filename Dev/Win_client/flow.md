@@ -1,6 +1,6 @@
 # Win_client — OKProxy Desktop Client
 
-Windows Desktop App (C# .NET 8 WPF) — **Sing-box TUN VLESS client**
+Windows Desktop App (C# .NET 10 WPF) — **Sing-box TUN VLESS client**
 จับ traffic ที่ L3 ผ่าน TUN (wintun driver) → ส่งผ่าน VLESS+TLS ไป Xray server ตามที่ login
 
 > **ประวัติ:**
@@ -154,7 +154,7 @@ Windows Desktop App (C# .NET 8 WPF) — **Sing-box TUN VLESS client**
 ---
 
 ## Tech Stack
-- Language: C# .NET 8
+- Language: C# .NET 10
 - UI: WPF
 - Proxy engine: Sing-box 1.13.x (VLESS+TLS over TUN)
 - TUN driver: wintun (WireGuard-made)

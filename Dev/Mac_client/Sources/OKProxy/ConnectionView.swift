@@ -138,18 +138,8 @@ struct ConnectionView: View {
 
     private var power: some View {
         ZStack {
-            if let mapURL = Bundle.main.url(forResource: "world_map", withExtension: "png"),
-               let mapImage = NSImage(contentsOf: mapURL) {
-                Image(nsImage: mapImage)
-                    .resizable()
-                    .scaledToFill()
-                    .opacity(0.17)
-                    .accessibilityHidden(true)
-            }
-            Circle().strokeBorder(Color.white.opacity(0.07), lineWidth: 1.5)
-                .frame(width: 218, height: 218)
-            Circle().strokeBorder(session.ready ? amber.opacity(0.45) : Color.white.opacity(0.12), lineWidth: 3)
-                .frame(width: 173, height: 173)
+            Circle().strokeBorder(session.ready ? amber.opacity(0.45) : Color.white.opacity(0.12), lineWidth: 1.5)
+                .frame(width: 144, height: 144)
             Button(action: performPowerAction) {
                 ZStack {
                     Circle().fill(RadialGradient(
@@ -161,14 +151,33 @@ struct ConnectionView: View {
                         .font(.system(size: 39, weight: .medium))
                         .foregroundStyle(.white)
                 }
-                .frame(width: 148, height: 148)
+                .frame(width: 126, height: 126)
                 .contentShape(Circle())
             }
             .buttonStyle(.plain)
             .accessibilityLabel(t(session.ready ? "Disconnect" : session.active ? "Cancel connection" : "Connect"))
         }
         .frame(maxWidth: .infinity)
-        .frame(height: 246)
+        .frame(height: 218)
+        .background {
+            GeometryReader { bounds in
+                if let url = Bundle.main.url(forResource: "world_map", withExtension: "png"),
+                   let image = NSImage(contentsOf: url) {
+                    Image(nsImage: image)
+                        .resizable()
+                        .scaledToFill()
+                        .frame(width: bounds.size.width, height: bounds.size.height)
+                        .clipped()
+                        .mask(EllipticalGradient(stops: [
+                            .init(color: .white, location: 0),
+                            .init(color: .white, location: 0.55),
+                            .init(color: .clear, location: 1)
+                        ], endRadiusFraction: 0.5))
+                        .opacity(0.8)
+                        .accessibilityHidden(true)
+                }
+            }
+        }
         .clipped()
     }
 
@@ -181,7 +190,7 @@ struct ConnectionView: View {
         .padding(.horizontal, 12)
         .padding(.vertical, 14)
         .background(card, in: RoundedRectangle(cornerRadius: 16))
-        .overlay(Divider().frame(height: 28))
+        .overlay(Rectangle().fill(Color.white.opacity(0.12)).frame(width: 1, height: 26))
     }
 
     private func transfer(symbol: String, label: String, rate: Double?) -> some View {
